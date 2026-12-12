@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+study_logs.json
+.github/

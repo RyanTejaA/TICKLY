@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
     QFrame,
+    QGraphicsBlurEffect,
     QGraphicsDropShadowEffect,
     QGridLayout,
     QHBoxLayout,
@@ -96,13 +97,11 @@ class ToggleSwitch(QAbstractButton):
         border_color = QColor("#1a242f")
         thumb_color = QColor("#ff8c52") if self.isChecked() else QColor("#25394e")
 
-        # Track luar rounded rectangle
         track_rect = QRectF(1.0, 1.0, self.width() - 2.0, self.height() - 2.0)
         painter.setPen(QPen(border_color, 1.5))
         painter.setBrush(track_color)
         painter.drawRoundedRect(track_rect, 11.0, 11.0)
 
-        # Thumb geser berbentuk rounded rectangle
         top_y = (self.height() - self._thumb_h) / 2.0
         thumb_rect = QRectF(self._offset, top_y, self._thumb_w, self._thumb_h)
         painter.setPen(Qt.NoPen)
@@ -111,7 +110,7 @@ class ToggleSwitch(QAbstractButton):
 
 
 class SideTriangleButton(QPushButton):
-    """Tombol segitiga kiri/kanan di samping lingkaran sesuai rasio & warna gambar 1."""
+    """Tombol segitiga kiri/kanan di samping lingkaran."""
 
     def __init__(self, direction: str = "left", parent=None):
         super().__init__(parent)
@@ -155,7 +154,7 @@ class SideTriangleButton(QPushButton):
 
 
 class CenterPlayPauseButton(QPushButton):
-    """Tombol lingkaran oranye tengah dengan ikon Play & Pause sesuai rasio & warna gambar 1."""
+    """Tombol lingkaran oranye tengah dengan ikon Play & Pause."""
 
     def __init__(self, is_playing: bool = False, parent=None):
         super().__init__(parent)
@@ -222,6 +221,214 @@ class CenterPlayPauseButton(QPushButton):
             painter.drawRoundedRect(right_bar, radius, radius)
 
 
+class StreakBadgeWidget(QWidget):
+    """Logo api streak dengan angka hari beruntun tepat di bawahnya."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._streak_days = 0
+        self.setFixedSize(70, 56)
+
+    def set_streak_days(self, days: int):
+        self._streak_days = max(0, int(days))
+        self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+
+        is_active = self._streak_days > 0
+        main_color = QColor("#e53935") if is_active else QColor("#8e959e")
+        inner_color = QColor("#ff8a65") if is_active else QColor("#b0b7c0")
+
+        cx = self.width() / 2.0
+
+        # Gambar logo api di bagian atas
+        flame = QPainterPath()
+        flame.moveTo(cx, 3.0)
+        flame.cubicTo(cx + 12.0, 9.5, cx + 13.5, 20.5, cx + 8.0, 27.5)
+        flame.cubicTo(cx + 6.5, 25.0, cx + 5.5, 23.0, cx + 4.5, 21.5)
+        flame.cubicTo(cx + 4.0, 26.0, cx + 0.5, 29.0, cx - 2.5, 29.0)
+        flame.cubicTo(cx - 9.5, 29.0, cx - 12.0, 21.0, cx - 7.5, 13.5)
+        flame.cubicTo(cx - 5.0, 9.5, cx - 2.0, 6.0, cx, 3.0)
+        flame.closeSubpath()
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(main_color)
+        painter.drawPath(flame)
+
+        # Lidah api bagian dalam
+        inner_flame = QPainterPath()
+        inner_flame.moveTo(cx + 0.5, 14.0)
+        inner_flame.cubicTo(cx + 5.5, 18.0, cx + 5.5, 24.5, cx + 1.0, 27.5)
+        inner_flame.cubicTo(cx - 3.0, 27.5, cx - 4.5, 23.0, cx - 2.0, 19.0)
+        inner_flame.cubicTo(cx - 1.0, 17.2, cx - 0.2, 15.5, cx + 0.5, 14.0)
+        inner_flame.closeSubpath()
+
+        painter.setBrush(inner_color)
+        painter.drawPath(inner_flame)
+
+        # Angka hari beruntun tepat di bawah logo
+        painter.setPen(main_color)
+        font = QFont("Sans Serif", 13, QFont.Bold)
+        painter.setFont(font)
+        text_rect = QRectF(0.0, 31.0, float(self.width()), 23.0)
+        painter.drawText(text_rect, Qt.AlignHCenter | Qt.AlignVCenter, str(self._streak_days))
+
+
+class DayDetailOverlay(QWidget):
+    """Overlay pop-up berukuran 2/3 layar aplikasi di tengah layar."""
+
+    def __init__(
+        self,
+        date_str: str,
+        entries: list,
+        media_images: list,
+        on_close_callback=None,
+        parent=None,
+    ):
+        super().__init__(parent)
+        self._on_close_callback = on_close_callback
+        self.setAttribute(Qt.WA_StyledBackground, True)
+        self.setStyleSheet("background-color: rgba(15, 23, 42, 95);")
+
+        self.card = QFrame(self)
+        self.card.setObjectName("popupCard")
+
+        shadow = QGraphicsDropShadowEffect(self.card)
+        shadow.setBlurRadius(24.0)
+        shadow.setOffset(0.0, 8.0)
+        shadow.setColor(QColor(0, 0, 0, 175))
+        self.card.setGraphicsEffect(shadow)
+
+        layout = QVBoxLayout(self.card)
+        layout.setContentsMargins(14, 12, 14, 14)
+        layout.setSpacing(8)
+
+        total_min = sum(item.get("minutes", 0) for item in entries)
+
+        header = QHBoxLayout()
+        title_lbl = QLabel(f"{date_str} • {total_min} mnt")
+        title_lbl.setObjectName("popupTitle")
+
+        close_btn = QPushButton("✕")
+        close_btn.setObjectName("popupCloseBtn")
+        close_btn.setFixedSize(22, 22)
+        close_btn.setCursor(Qt.PointingHandCursor)
+        close_btn.clicked.connect(self.dismiss)
+
+        header.addWidget(title_lbl)
+        header.addStretch()
+        header.addWidget(close_btn)
+        layout.addLayout(header)
+
+        img_lbl = QLabel()
+        img_lbl.setFixedSize(44, 44)
+        img_lbl.setAlignment(Qt.AlignCenter)
+        loaded_img = False
+        if media_images:
+            pm = QPixmap(media_images[0])
+            if not pm.isNull():
+                img_lbl.setPixmap(
+                    pm.scaled(44, 44, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                )
+                loaded_img = True
+        if not loaded_img:
+            img_lbl.setText("★")
+            img_lbl.setStyleSheet(
+                "color: #8c4f32; font-size: 22px; font-weight: bold; background: transparent;"
+            )
+        layout.addWidget(img_lbl, alignment=Qt.AlignHCenter)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setStyleSheet("background: transparent;")
+
+        body_lbl = QLabel(self._format_day_details(entries))
+        body_lbl.setObjectName("popupBody")
+        body_lbl.setWordWrap(True)
+        body_lbl.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        scroll.setWidget(body_lbl)
+
+        layout.addWidget(scroll, stretch=1)
+
+        self.card.setStyleSheet(
+            """
+            QFrame#popupCard {
+                background-color: #e6d4b8;
+                border: 2px solid #8c4f32;
+                border-radius: 14px;
+            }
+            QLabel#popupTitle {
+                color: #8c4f32;
+                font-weight: bold;
+                font-size: 12px;
+                background: transparent;
+            }
+            QPushButton#popupCloseBtn {
+                background-color: #ff8c52;
+                color: #ffffff;
+                border-radius: 11px;
+                font-size: 11px;
+                font-weight: bold;
+            }
+            QPushButton#popupCloseBtn:hover {
+                background-color: #ff6b22;
+            }
+            QLabel#popupBody {
+                color: #1f2937;
+                font-size: 11px;
+                background: transparent;
+            }
+            """
+        )
+
+        self.reposition()
+
+    def reposition(self):
+        if self.parentWidget() is None:
+            return
+        parent_rect = self.parentWidget().rect()
+        self.setGeometry(parent_rect)
+
+        popup_w = max(200, int(parent_rect.width() * 2 / 3))
+        popup_h = max(220, int(parent_rect.height() * 2 / 3))
+        popup_x = (parent_rect.width() - popup_w) // 2
+        popup_y = (parent_rect.height() - popup_h) // 2
+        self.card.setGeometry(popup_x, popup_y, popup_w, popup_h)
+
+    def mousePressEvent(self, event):
+        if not self.card.geometry().contains(event.position().toPoint()):
+            self.dismiss()
+            return
+        super().mousePressEvent(event)
+
+    def dismiss(self):
+        cb = self._on_close_callback
+        self._on_close_callback = None
+        self.hide()
+        self.deleteLater()
+        if callable(cb):
+            cb()
+
+    def _format_day_details(self, entries: list) -> str:
+        if not entries:
+            return "Belum ada catatan pembelajaran pada tanggal ini."
+
+        blocks = []
+        for idx, item in enumerate(entries, start=1):
+            activity = item.get("activity", "Sesi Belajar")
+            minutes = item.get("minutes", 0)
+            goals = item.get("goals", [])
+            line = f"{idx}. {activity} ({minutes} mnt)"
+            if goals:
+                goals_text = "\n   • " + "\n   • ".join(goals)
+                line += f"\n   Goal:{goals_text}"
+            blocks.append(line)
+        return "\n\n".join(blocks)
+
+
 class AppShellWidget(QWidget):
     """Wadah utama aplikasi yang menggambar latar belakang rounded & merender PNG."""
 
@@ -263,6 +470,7 @@ class TicklyPomodoroApp(QMainWindow):
         self.setAttribute(Qt.WA_TranslucentBackground, True)
 
         self._drag_pos = QPoint()
+        self._active_popup = None
 
         today = datetime.date.today()
         self.current_year = today.year
@@ -271,17 +479,14 @@ class TicklyPomodoroApp(QMainWindow):
 
         self.study_logs = self._load_logs(today)
 
-        # Daftar file PNG latar belakang
         self.bg_images = self._discover_png_files(BG_DIR)
         self.bg_index = 0
         self.current_bg_pixmap = None
         if self.bg_images:
             self._load_bg_pixmap(self.bg_images[0])
 
-        # Daftar file PNG ilustrasi/gambar untuk box informasi
         self.media_images = self._discover_png_files(MEDIA_DIR)
 
-        # State Timer & Rasio 1:4
         self.phase = "BELAJAR"
         self.is_running = False
         self.is_paused = False
@@ -299,7 +504,6 @@ class TicklyPomodoroApp(QMainWindow):
         if self.current_bg_pixmap:
             self.app_shell.set_bg_pixmap(self.current_bg_pixmap)
         self._refresh_heatmap()
-        self._refresh_live_goals_and_details()
 
     # ===================== DRAG JENDELA FRAMELESS =====================
     def mousePressEvent(self, event):
@@ -315,6 +519,11 @@ class TicklyPomodoroApp(QMainWindow):
     def mouseReleaseEvent(self, event):
         self._drag_pos = QPoint()
         super().mouseReleaseEvent(event)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self._active_popup is not None:
+            self._active_popup.reposition()
 
     # ===================== LATAR BELAKANG & MEDIA PNG =====================
     def _discover_png_files(self, folder_path: str) -> list:
@@ -373,6 +582,33 @@ class TicklyPomodoroApp(QMainWindow):
         except OSError:
             pass
 
+    def _compute_streak(self) -> int:
+        """Hitung hari beruntun belajar; jika ada 1 hari kosong maka streak 0 / terputus."""
+        today = datetime.date.today()
+        today_str = today.strftime("%Y-%m-%d")
+        today_min = sum(item.get("minutes", 0) for item in self.study_logs.get(today_str, []))
+
+        if today_min > 0:
+            cursor = today
+        else:
+            yesterday = today - datetime.timedelta(days=1)
+            y_str = yesterday.strftime("%Y-%m-%d")
+            y_min = sum(item.get("minutes", 0) for item in self.study_logs.get(y_str, []))
+            if y_min <= 0:
+                return 0
+            cursor = yesterday
+
+        streak = 0
+        while True:
+            d_str = cursor.strftime("%Y-%m-%d")
+            day_min = sum(item.get("minutes", 0) for item in self.study_logs.get(d_str, []))
+            if day_min > 0:
+                streak += 1
+                cursor -= datetime.timedelta(days=1)
+            else:
+                break
+        return streak
+
     # ===================== LOGIKA WAKTU & RASIO 1:4 =====================
     def _calc_break_seconds(self, study_min: int) -> int:
         return max(1, round((study_min * 60) / 4))
@@ -403,7 +639,10 @@ class TicklyPomodoroApp(QMainWindow):
         self.app_shell.setGraphicsEffect(self._create_shadow(blur=22.0, offset_y=4.0, alpha=145))
         outer_layout.addWidget(self.app_shell)
 
-        root_layout = QVBoxLayout(self.app_shell)
+        self.main_content_widget = QWidget(self.app_shell)
+        self.main_content_widget.setGeometry(self.app_shell.rect())
+
+        root_layout = QVBoxLayout(self.main_content_widget)
         root_layout.setContentsMargins(20, 14, 20, 22)
         root_layout.setSpacing(14)
 
@@ -421,12 +660,12 @@ class TicklyPomodoroApp(QMainWindow):
 
         self.card_frame = QFrame()
         self.card_frame.setObjectName("retroCard")
-        self.card_frame.setFixedSize(294, 342)
+        self.card_frame.setFixedSize(294, 382)
         self.card_frame.setGraphicsEffect(self._create_shadow(blur=16.0, offset_y=6.0, alpha=130))
 
         card_layout = QVBoxLayout(self.card_frame)
-        card_layout.setContentsMargins(14, 10, 14, 12)
-        card_layout.setSpacing(8)
+        card_layout.setContentsMargins(14, 10, 14, 10)
+        card_layout.setSpacing(6)
 
         header_bar = QHBoxLayout()
         self.card_header_title = QLabel("")
@@ -492,6 +731,10 @@ class TicklyPomodoroApp(QMainWindow):
         main_ctrl_row.addWidget(self.next_bg_btn)
         root_layout.addLayout(main_ctrl_row)
 
+        shell_layout = QVBoxLayout(self.app_shell)
+        shell_layout.setContentsMargins(0, 0, 0, 0)
+        shell_layout.addWidget(self.main_content_widget)
+
     def _build_form_page(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
@@ -542,13 +785,13 @@ class TicklyPomodoroApp(QMainWindow):
     def _build_report_page(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(5)
+        layout.setContentsMargins(0, 2, 0, 0)
+        layout.setSpacing(6)
 
         month_nav = QHBoxLayout()
         prev_m_btn = QPushButton("<")
         prev_m_btn.setObjectName("miniNavBtn")
-        prev_m_btn.setFixedSize(22, 20)
+        prev_m_btn.setFixedSize(24, 22)
         prev_m_btn.clicked.connect(self._prev_month)
 
         self.month_label = QLabel()
@@ -557,7 +800,7 @@ class TicklyPomodoroApp(QMainWindow):
 
         next_m_btn = QPushButton(">")
         next_m_btn.setObjectName("miniNavBtn")
-        next_m_btn.setFixedSize(22, 20)
+        next_m_btn.setFixedSize(24, 22)
         next_m_btn.clicked.connect(self._next_month)
 
         month_nav.addWidget(prev_m_btn)
@@ -568,11 +811,11 @@ class TicklyPomodoroApp(QMainWindow):
         self.heatmap_box = QFrame()
         self.heatmap_box.setObjectName("heatmapFrame")
         hm_layout = QVBoxLayout(self.heatmap_box)
-        hm_layout.setContentsMargins(6, 5, 6, 5)
-        hm_layout.setSpacing(3)
+        hm_layout.setContentsMargins(8, 7, 8, 7)
+        hm_layout.setSpacing(4)
 
         days_header = QHBoxLayout()
-        days_header.setSpacing(3)
+        days_header.setSpacing(4)
         for d_char in ["S", "M", "T", "W", "T", "F", "S"]:
             lbl = QLabel(d_char)
             lbl.setObjectName("dayHeaderLabel")
@@ -583,13 +826,13 @@ class TicklyPomodoroApp(QMainWindow):
         self.grid_widget = QWidget()
         self.heatmap_grid = QGridLayout(self.grid_widget)
         self.heatmap_grid.setContentsMargins(0, 0, 0, 0)
-        self.heatmap_grid.setSpacing(3)
+        self.heatmap_grid.setSpacing(4)
         hm_layout.addWidget(self.grid_widget)
 
         layout.addWidget(self.heatmap_box)
 
         legend_row = QHBoxLayout()
-        legend_row.setSpacing(3)
+        legend_row.setSpacing(4)
         legend_row.addStretch()
         less_lbl = QLabel("Less")
         less_lbl.setObjectName("legendText")
@@ -597,7 +840,7 @@ class TicklyPomodoroApp(QMainWindow):
 
         for color in ["#d9d9d9", "#ffb38a", "#ff9159", "#ff742e", "#ff5e0e"]:
             box = QFrame()
-            box.setFixedSize(11, 11)
+            box.setFixedSize(12, 12)
             box.setStyleSheet(f"background-color: {color}; border-radius: 2px;")
             legend_row.addWidget(box)
 
@@ -607,51 +850,9 @@ class TicklyPomodoroApp(QMainWindow):
         legend_row.addStretch()
         layout.addLayout(legend_row)
 
-        self.detail_box = QFrame()
-        self.detail_box.setObjectName("detailFrame")
-        detail_layout = QVBoxLayout(self.detail_box)
-        detail_layout.setContentsMargins(7, 5, 7, 5)
-        detail_layout.setSpacing(3)
-
-        self.detail_title = QLabel()
-        self.detail_title.setObjectName("detailHeader")
-        detail_layout.addWidget(self.detail_title)
-
-        info_row = QHBoxLayout()
-        info_row.setSpacing(6)
-
-        self.detail_img_label = QLabel()
-        self.detail_img_label.setFixedSize(42, 42)
-        self.detail_img_label.setAlignment(Qt.AlignCenter)
-        self._load_detail_image()
-        info_row.addWidget(self.detail_img_label, alignment=Qt.AlignTop)
-
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.NoFrame)
-        self.detail_body = QLabel()
-        self.detail_body.setObjectName("detailBody")
-        self.detail_body.setWordWrap(True)
-        self.detail_body.setAlignment(Qt.AlignTop | Qt.AlignLeft)
-        scroll.setWidget(self.detail_body)
-        info_row.addWidget(scroll, stretch=1)
-
-        detail_layout.addLayout(info_row, stretch=1)
-        layout.addWidget(self.detail_box, stretch=1)
+        self.streak_widget = StreakBadgeWidget()
+        layout.addWidget(self.streak_widget, alignment=Qt.AlignHCenter)
         return page
-
-    def _load_detail_image(self):
-        if self.media_images:
-            pm = QPixmap(self.media_images[0])
-            if not pm.isNull():
-                self.detail_img_label.setPixmap(
-                    pm.scaled(42, 42, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-                )
-                return
-        self.detail_img_label.setText("★")
-        self.detail_img_label.setStyleSheet(
-            "color: #8c4f32; font-size: 20px; font-weight: bold;"
-        )
 
     # ===================== INTERAKSI & EVENT =====================
     def _add_goal_checkbox(self):
@@ -660,17 +861,23 @@ class TicklyPomodoroApp(QMainWindow):
             return
         cb = QCheckBox(text)
         cb.setObjectName("retroCheckbox")
-        cb.stateChanged.connect(self._refresh_live_goals_and_details)
         self.goal_checkboxes.append(cb)
         self.goals_container.insertWidget(self.goals_container.count() - 1, cb)
         self.new_goal_input.clear()
 
+    def _close_popup_and_clear_blur(self):
+        self._active_popup = None
+        if hasattr(self, "main_content_widget"):
+            self.main_content_widget.setGraphicsEffect(None)
+
     def _on_toggle_view(self, checked: bool):
+        if self._active_popup is not None:
+            self._active_popup.dismiss()
+
         if checked:
             self.card_header_title.setText("TICKLY PROGRESS")
             self.stacked_views.setCurrentIndex(1)
             self._refresh_heatmap()
-            self._refresh_live_goals_and_details()
         else:
             self.card_header_title.setText("")
             self.stacked_views.setCurrentIndex(0)
@@ -732,7 +939,6 @@ class TicklyPomodoroApp(QMainWindow):
             self._save_logs()
             self.selected_date_str = today_str
             self._refresh_heatmap()
-            self._refresh_live_goals_and_details()
 
             self.phase = "ISTIRAHAT"
             self.remaining_seconds = self.break_total_seconds
@@ -745,7 +951,7 @@ class TicklyPomodoroApp(QMainWindow):
             self.time_display_input.setText(str(self.study_minutes))
             self.play_pause_btn.set_playing(False)
 
-    # ===================== HEATMAP & CARD RINCIAN =====================
+    # ===================== HEATMAP, STREAK & POP-UP =====================
     def _grade_color(self, total_minutes: int) -> str:
         if total_minutes <= 0:
             return "#d9d9d9"
@@ -773,7 +979,7 @@ class TicklyPomodoroApp(QMainWindow):
             for col_idx, day_num in enumerate(week):
                 if day_num == 0:
                     spacer = QWidget()
-                    spacer.setFixedSize(29, 20)
+                    spacer.setFixedSize(30, 22)
                     self.heatmap_grid.addWidget(spacer, row_idx, col_idx)
                     continue
 
@@ -790,7 +996,7 @@ class TicklyPomodoroApp(QMainWindow):
                 )
 
                 cell_btn = QPushButton(str(day_num))
-                cell_btn.setFixedSize(29, 20)
+                cell_btn.setFixedSize(30, 22)
                 cell_btn.setCursor(Qt.PointingHandCursor)
                 cell_btn.setStyleSheet(
                     f"""
@@ -798,8 +1004,8 @@ class TicklyPomodoroApp(QMainWindow):
                         background-color: {bg_color};
                         color: #25394e;
                         border: {border};
-                        border-radius: 2px;
-                        font-size: 9px;
+                        border-radius: 3px;
+                        font-size: 10px;
                         font-weight: bold;
                     }}
                     QPushButton:hover {{
@@ -812,38 +1018,36 @@ class TicklyPomodoroApp(QMainWindow):
                 )
                 self.heatmap_grid.addWidget(cell_btn, row_idx, col_idx)
 
+        if hasattr(self, "streak_widget"):
+            self.streak_widget.set_streak_days(self._compute_streak())
+
     def _on_day_clicked(self, date_str: str):
         self.selected_date_str = date_str
         self._refresh_heatmap()
-        self._refresh_live_goals_and_details()
 
-    def _refresh_live_goals_and_details(self):
-        checked_now = [cb.text() for cb in self.goal_checkboxes if cb.isChecked()]
-        entries = self.study_logs.get(self.selected_date_str, [])
-        total_min = sum(e["minutes"] for e in entries)
+        if self._active_popup is not None:
+            self._active_popup.dismiss()
 
-        self.detail_title.setText(f"{self.selected_date_str} • {total_min} mnt")
+        blur = QGraphicsBlurEffect(self.main_content_widget)
+        blur.setBlurRadius(9.0)
+        self.main_content_widget.setGraphicsEffect(blur)
 
-        sections = []
-        if checked_now:
-            goal_lines = "\n".join(f"• {g}" for g in checked_now)
-            sections.append(f"Goals Selesai:\n{goal_lines}")
-
-        if entries:
-            log_lines = []
-            for idx, item in enumerate(entries, start=1):
-                goals_txt = ", ".join(item.get("goals", []))
-                line = f"{idx}. {item['activity']} ({item['minutes']} mnt)"
-                if goals_txt:
-                    line += f"\n   Goal: {goals_txt}"
-                log_lines.append(line)
-            sections.append("Riwayat:\n" + "\n".join(log_lines))
-        elif not checked_now:
-            sections.append("Belum ada goal dicentang maupun aktivitas.")
-
-        self.detail_body.setText("\n\n".join(sections))
+        day_entries = self.study_logs.get(date_str, [])
+        popup = DayDetailOverlay(
+            date_str=date_str,
+            entries=day_entries,
+            media_images=self.media_images,
+            on_close_callback=self._close_popup_and_clear_blur,
+            parent=self.app_shell,
+        )
+        self._active_popup = popup
+        popup.reposition()
+        popup.raise_()
+        popup.show()
 
     def _prev_month(self):
+        if self._active_popup is not None:
+            self._active_popup.dismiss()
         if self.current_month == 1:
             self.current_month = 12
             self.current_year -= 1
@@ -852,6 +1056,8 @@ class TicklyPomodoroApp(QMainWindow):
         self._refresh_heatmap()
 
     def _next_month(self):
+        if self._active_popup is not None:
+            self._active_popup.dismiss()
         if self.current_month == 12:
             self.current_month = 1
             self.current_year += 1
@@ -940,7 +1146,7 @@ class TicklyPomodoroApp(QMainWindow):
             QLabel#monthTitle {
                 color: #8c4f32;
                 font-weight: bold;
-                font-size: 10px;
+                font-size: 11px;
             }
             QPushButton#miniNavBtn {
                 background-color: #cbb594;
@@ -953,20 +1159,6 @@ class TicklyPomodoroApp(QMainWindow):
                 color: #8c4f32;
                 font-weight: bold;
                 font-size: 9px;
-            }
-            QFrame#detailFrame {
-                background-color: #dcc6a4;
-                border-radius: 6px;
-                border: none;
-            }
-            QLabel#detailHeader {
-                color: #8c4f32;
-                font-weight: bold;
-                font-size: 10px;
-            }
-            QLabel#detailBody {
-                color: #1f2937;
-                font-size: 10px;
             }
             QLineEdit#timerBox {
                 background-color: qlineargradient(

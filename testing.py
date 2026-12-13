@@ -50,9 +50,242 @@ MEDIA_DIR = "assets"
 APP_CORNER_RADIUS = 26.0
 SHADOW_MARGIN = 14
 
+THEMES = [
+    {
+        "name": "Navy Lime",
+        "shell_bg": "#25394e",
+        "top_btn_bg": "#b9d89c",
+        "top_btn_fg": "#1e3226",
+        "top_btn_hover_bg": "#8bc34a",
+        "top_btn_hover_fg": "#111827",
+        "card_top": "#a3c684",
+        "card_mid": "#b9d89c",
+        "card_bot": "#92b573",
+        "header_fg": "#1e3226",
+        "switch_track": "#b9d89c",
+        "switch_border": "#1a242f",
+        "switch_thumb_on": "#8bc34a",
+        "switch_thumb_off": "#25394e",
+        "input_fg": "#1b2620",
+        "input_line": "#2d4235",
+        "checkbox_checked": "#689f38",
+        "checkbox_border": "#1e3226",
+        "heatmap_box_bg": "#25394e",
+        "day_header_fg": "#b9d89c",
+        "month_title_fg": "#1e3226",
+        "mini_nav_bg": "#9ec27e",
+        "mini_nav_fg": "#1b2620",
+        "legend_fg": "#1e3226",
+        "heatmap_levels": ["#d9d9d9", "#c5e1a5", "#9ccc65", "#7cb342", "#558b2f"],
+        "heatmap_num_fg": "#1b2620",
+        "timer_top": "#a3c684",
+        "timer_mid": "#b9d89c",
+        "timer_bot": "#92b573",
+        "timer_fg": "#1e3226",
+        "accent": "#3F4D67",
+        "accent_hover": "#283141",
+        "icon_fg": "#e8f5e9",
+        "mini_outer_bg": "#25394e",
+        "mini_cream_bg": "#b9d89c",
+        "mini_screen_bg": "#25394e",
+        "mini_time_fg": "#b9d89c",
+        "mini_half_bg": "#b9d89c",
+        "mini_half_hover": "#a3c684",
+        "mini_half_icon": "#25394e",
+        "popup_bg": "#b9d89c",
+        "popup_border": "#1e3226",
+        "popup_title_fg": "#1e3226",
+        "popup_body_fg": "#1b2620",
+    },
+    {
+        "name": "Navy Orange",
+        "shell_bg": "#25394e",
+        "top_btn_bg": "#e6d4b8",
+        "top_btn_fg": "#8c4f32",
+        "top_btn_hover_bg": "#ff8c52",
+        "top_btn_hover_fg": "#ffffff",
+        "card_top": "#cbb696",
+        "card_mid": "#e6d4b8",
+        "card_bot": "#bfa886",
+        "header_fg": "#8c4f32",
+        "switch_track": "#e6d4b8",
+        "switch_border": "#1a242f",
+        "switch_thumb_on": "#ff8c52",
+        "switch_thumb_off": "#25394e",
+        "input_fg": "#1f2937",
+        "input_line": "#4b4237",
+        "checkbox_checked": "#ff7e3e",
+        "checkbox_border": "#8c4f32",
+        "heatmap_box_bg": "#25394e",
+        "day_header_fg": "#ff8c52",
+        "month_title_fg": "#8c4f32",
+        "mini_nav_bg": "#cbb594",
+        "mini_nav_fg": "#1f2937",
+        "legend_fg": "#8c4f32",
+        "heatmap_levels": ["#d9d9d9", "#ffb38a", "#ff9159", "#ff742e", "#ff5e0e"],
+        "heatmap_num_fg": "#25394e",
+        "timer_top": "#cbb696",
+        "timer_mid": "#e6d4b8",
+        "timer_bot": "#bfa886",
+        "timer_fg": "#8c4f32",
+        "accent": "#ff8c52",
+        "accent_hover": "#ff7e3e",
+        "icon_fg": "#e6d4b8",
+        "mini_outer_bg": "#25394e",
+        "mini_cream_bg": "#e6d4b8",
+        "mini_screen_bg": "#25394e",
+        "mini_time_fg": "#ff8c52",
+        "mini_half_bg": "#f28282",
+        "mini_half_hover": "#ff7b7b",
+        "mini_half_icon": "#e6d4b8",
+        "popup_bg": "#e6d4b8",
+        "popup_border": "#8c4f32",
+        "popup_title_fg": "#8c4f32",
+        "popup_body_fg": "#1f2937",
+    },
+    {
+        "name": "Plum Blush",
+        "shell_bg": "#e7c6dc",
+        "top_btn_bg": "#5b2a66",
+        "top_btn_fg": "#f7e6f0",
+        "top_btn_hover_bg": "#7b3b8a",
+        "top_btn_hover_fg": "#ffffff",
+        "card_top": "#d8c3a5",
+        "card_mid": "#ead8bc",
+        "card_bot": "#c9b393",
+        "header_fg": "#6a2c70",
+        "switch_track": "#ead8bc",
+        "switch_border": "#4b2354",
+        "switch_thumb_on": "#7b3b8a",
+        "switch_thumb_off": "#4b2354",
+        "input_fg": "#2b1630",
+        "input_line": "#5b2a66",
+        "checkbox_checked": "#7b3b8a",
+        "checkbox_border": "#4b2354",
+        "heatmap_box_bg": "#d8b4d8",
+        "day_header_fg": "#4b2354",
+        "month_title_fg": "#6a2c70",
+        "mini_nav_bg": "#d8c3a5",
+        "mini_nav_fg": "#2b1630",
+        "legend_fg": "#6a2c70",
+        "heatmap_levels": ["#e8e0e8", "#d1a3d1", "#b57bb5", "#8e4e8e", "#5b2a66"],
+        "heatmap_num_fg": "#2b1630",
+        "timer_top": "#d8c3a5",
+        "timer_mid": "#ead8bc",
+        "timer_bot": "#c9b393",
+        "timer_fg": "#6a2c70",
+        "accent": "#5b2a66",
+        "accent_hover": "#7b3b8a",
+        "icon_fg": "#f7e6f0",
+        "mini_outer_bg": "#4b2354",
+        "mini_cream_bg": "#e7c6dc",
+        "mini_screen_bg": "#f7eef5",
+        "mini_time_fg": "#6a2c70",
+        "mini_half_bg": "#4b2354",
+        "mini_half_hover": "#6a2c70",
+        "mini_half_icon": "#f7e6f0",
+        "popup_bg": "#ead8bc",
+        "popup_border": "#6a2c70",
+        "popup_title_fg": "#6a2c70",
+        "popup_body_fg": "#2b1630",
+    },
+    {
+        "name": "Mint Gold",
+        "shell_bg": "#cdeed2",
+        "top_btn_bg": "#2c3e50",
+        "top_btn_fg": "#f7c242",
+        "top_btn_hover_bg": "#f7c242",
+        "top_btn_hover_fg": "#1e293b",
+        "card_top": "#ece6d8",
+        "card_mid": "#f7f3e8",
+        "card_bot": "#dfd8c8",
+        "header_fg": "#2c3e50",
+        "switch_track": "#f7f3e8",
+        "switch_border": "#2c3e50",
+        "switch_thumb_on": "#f7c242",
+        "switch_thumb_off": "#2c3e50",
+        "input_fg": "#1e293b",
+        "input_line": "#475569",
+        "checkbox_checked": "#f7c242",
+        "checkbox_border": "#2c3e50",
+        "heatmap_box_bg": "#1f2428",
+        "day_header_fg": "#f7c242",
+        "month_title_fg": "#2c3e50",
+        "mini_nav_bg": "#e2dacb",
+        "mini_nav_fg": "#1e293b",
+        "legend_fg": "#f7c242",
+        "heatmap_levels": ["#e5e7eb", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b"],
+        "heatmap_num_fg": "#1e293b",
+        "timer_top": "#e5e7eb",
+        "timer_mid": "#f3f4f6",
+        "timer_bot": "#d1d5db",
+        "timer_fg": "#111827",
+        "accent": "#f7c242",
+        "accent_hover": "#eab308",
+        "icon_fg": "#111827",
+        "mini_outer_bg": "#8fae96",
+        "mini_cream_bg": "#cdeed2",
+        "mini_screen_bg": "#eef9f0",
+        "mini_time_fg": "#111827",
+        "mini_half_bg": "#f7c242",
+        "mini_half_hover": "#eab308",
+        "mini_half_icon": "#111827",
+        "popup_bg": "#f7f3e8",
+        "popup_border": "#2c3e50",
+        "popup_title_fg": "#2c3e50",
+        "popup_body_fg": "#1e293b",
+    },
+    {
+        "name": "Mono Ink",
+        "shell_bg": "#ffffff",
+        "top_btn_bg": "#111111",
+        "top_btn_fg": "#ffffff",
+        "top_btn_hover_bg": "#333333",
+        "top_btn_hover_fg": "#ffffff",
+        "card_top": "#c8c8c8",
+        "card_mid": "#d4d4d4",
+        "card_bot": "#b8b8b8",
+        "header_fg": "#111111",
+        "switch_track": "#d4d4d4",
+        "switch_border": "#111111",
+        "switch_thumb_on": "#111111",
+        "switch_thumb_off": "#666666",
+        "input_fg": "#111111",
+        "input_line": "#222222",
+        "checkbox_checked": "#111111",
+        "checkbox_border": "#111111",
+        "heatmap_box_bg": "#e5e5e5",
+        "day_header_fg": "#111111",
+        "month_title_fg": "#111111",
+        "mini_nav_bg": "#bdbdbd",
+        "mini_nav_fg": "#111111",
+        "legend_fg": "#111111",
+        "heatmap_levels": ["#f3f4f6", "#d1d5db", "#9ca3af", "#4b5563", "#111111"],
+        "heatmap_num_fg": "#111111",
+        "timer_top": "#cfd4dc",
+        "timer_mid": "#dfe3e8",
+        "timer_bot": "#bfc5ce",
+        "timer_fg": "#111111",
+        "accent": "#111111",
+        "accent_hover": "#333333",
+        "icon_fg": "#ffffff",
+        "mini_outer_bg": "#6b6b6b",
+        "mini_cream_bg": "#ffffff",
+        "mini_screen_bg": "#d4d4d4",
+        "mini_time_fg": "#111111",
+        "mini_half_bg": "#111111",
+        "mini_half_hover": "#333333",
+        "mini_half_icon": "#ffffff",
+        "popup_bg": "#d4d4d4",
+        "popup_border": "#111111",
+        "popup_title_fg": "#111111",
+        "popup_body_fg": "#111111",
+    },
+]
+
 
 class ToggleSwitch(QAbstractButton):
-    """Switch bentuk rounded rectangle untuk pojok kanan atas."""
+    """Switch bentuk rounded rectangle untuk pojok kanan atas kartu."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -65,10 +298,22 @@ class ToggleSwitch(QAbstractButton):
         self._max_x = float(self.width()) - self._thumb_w - 3.0
         self._offset = self._min_x
 
+        self._track_color = QColor("#e6d4b8")
+        self._border_color = QColor("#1a242f")
+        self._thumb_on = QColor("#ff8c52")
+        self._thumb_off = QColor("#25394e")
+
         self._anim = QPropertyAnimation(self, b"offset", self)
         self._anim.setDuration(160)
         self._anim.setEasingCurve(QEasingCurve.InOutCubic)
         self.toggled.connect(self._animate_toggle)
+
+    def apply_theme_colors(self, track: str, border: str, thumb_on: str, thumb_off: str):
+        self._track_color = QColor(track)
+        self._border_color = QColor(border)
+        self._thumb_on = QColor(thumb_on)
+        self._thumb_off = QColor(thumb_off)
+        self.update()
 
     def sizeHint(self) -> QSize:
         return QSize(48, 24)
@@ -93,13 +338,11 @@ class ToggleSwitch(QAbstractButton):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
 
-        track_color = QColor("#e6d4b8")
-        border_color = QColor("#1a242f")
-        thumb_color = QColor("#ff8c52") if self.isChecked() else QColor("#25394e")
+        thumb_color = self._thumb_on if self.isChecked() else self._thumb_off
 
         track_rect = QRectF(1.0, 1.0, self.width() - 2.0, self.height() - 2.0)
-        painter.setPen(QPen(border_color, 1.5))
-        painter.setBrush(track_color)
+        painter.setPen(QPen(self._border_color, 1.5))
+        painter.setBrush(self._track_color)
         painter.drawRoundedRect(track_rect, 11.0, 11.0)
 
         top_y = (self.height() - self._thumb_h) / 2.0
@@ -116,6 +359,13 @@ class SideTriangleButton(QPushButton):
         super().__init__(parent)
         self.direction = direction
         self.setCursor(Qt.PointingHandCursor)
+        self._color = QColor("#ff8c52")
+        self._hover_color = QColor("#ff7e3e")
+
+    def apply_theme_colors(self, normal: str, hover: str):
+        self._color = QColor(normal)
+        self._hover_color = QColor(hover)
+        self.update()
 
     def _build_triangle_path(self, rect: QRectF) -> QPainterPath:
         tri_h = rect.height() * 0.40
@@ -145,7 +395,7 @@ class SideTriangleButton(QPushButton):
         painter.setRenderHint(QPainter.Antialiasing)
 
         rect = QRectF(self.rect())
-        color = QColor("#ffa778") if self.underMouse() else QColor("#ff8c52")
+        color = self._hover_color if self.underMouse() else self._color
         tri_path = self._build_triangle_path(rect)
 
         painter.setBrush(color)
@@ -154,12 +404,21 @@ class SideTriangleButton(QPushButton):
 
 
 class CenterPlayPauseButton(QPushButton):
-    """Tombol lingkaran oranye tengah dengan ikon Play & Pause."""
+    """Tombol lingkaran tengah dengan ikon Play & Pause."""
 
     def __init__(self, is_playing: bool = False, parent=None):
         super().__init__(parent)
         self.is_playing = is_playing
         self.setCursor(Qt.PointingHandCursor)
+        self._circle_color = QColor("#ff8c52")
+        self._hover_color = QColor("#ff7e3e")
+        self._icon_color = QColor("#e6d4b8")
+
+    def apply_theme_colors(self, circle: str, hover: str, icon: str):
+        self._circle_color = QColor(circle)
+        self._hover_color = QColor(hover)
+        self._icon_color = QColor(icon)
+        self.update()
 
     def set_playing(self, playing: bool):
         self.is_playing = playing
@@ -177,15 +436,14 @@ class CenterPlayPauseButton(QPushButton):
             diameter,
         )
 
-        circle_color = QColor("#ff7e3e") if self.underMouse() else QColor("#ff8c52")
+        circle_color = self._hover_color if self.underMouse() else self._circle_color
         painter.setPen(Qt.NoPen)
         painter.setBrush(circle_color)
         painter.drawEllipse(circle_rect)
 
         cx = circle_rect.center().x()
         cy = circle_rect.center().y()
-        icon_color = QColor("#e6d4b8")
-        painter.setBrush(icon_color)
+        painter.setBrush(self._icon_color)
 
         if not self.is_playing:
             tri_h = diameter * 0.36
@@ -204,7 +462,9 @@ class CenterPlayPauseButton(QPushButton):
             tri_path.closeSubpath()
 
             pen_width = max(2.0, diameter * 0.03)
-            painter.setPen(QPen(icon_color, pen_width, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+            painter.setPen(
+                QPen(self._icon_color, pen_width, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+            )
             painter.drawPath(tri_path)
         else:
             bar_h = diameter * 0.38
@@ -221,8 +481,241 @@ class CenterPlayPauseButton(QPushButton):
             painter.drawRoundedRect(right_bar, radius, radius)
 
 
+class MiniHalfCircleToggle(QPushButton):
+    """Setengah lingkaran di tepi bawah untuk Play / Pause."""
+
+    def __init__(self, is_playing: bool = False, parent=None):
+        super().__init__(parent)
+        self.is_playing = is_playing
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFixedSize(76, 36)
+        self._fill_color = QColor("#f28282")
+        self._hover_color = QColor("#ff7b7b")
+        self._icon_color = QColor("#e6d4b8")
+
+    def apply_theme_colors(self, fill: str, hover: str, icon: str):
+        self._fill_color = QColor(fill)
+        self._hover_color = QColor(hover)
+        self._icon_color = QColor(icon)
+        self.update()
+
+    def set_playing(self, playing: bool):
+        self.is_playing = playing
+        self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+
+        fill_color = self._hover_color if self.underMouse() else self._fill_color
+
+        w = float(self.width())
+        h = float(self.height())
+        arc_rect = QRectF(0.0, 0.0, w, h * 2.0)
+        path = QPainterPath()
+        path.moveTo(0.0, h)
+        path.arcTo(arc_rect, 180.0, -180.0)
+        path.closeSubpath()
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(fill_color)
+        painter.drawPath(path)
+
+        cx = w / 2.0
+        cy = h * 0.66
+        painter.setBrush(self._icon_color)
+
+        if not self.is_playing:
+            tri_h = 15.0
+            tri_w = 13.0
+            p_top = QPointF(cx - tri_w / 2.0 + 1.5, cy - tri_h / 2.0)
+            p_right = QPointF(cx + tri_w / 2.0 + 1.5, cy)
+            p_bot = QPointF(cx - tri_w / 2.0 + 1.5, cy + tri_h / 2.0)
+
+            tri = QPainterPath()
+            tri.moveTo(p_top)
+            tri.lineTo(p_right)
+            tri.lineTo(p_bot)
+            tri.closeSubpath()
+            painter.drawPath(tri)
+        else:
+            bar_h = 15.0
+            bar_w = 4.5
+            gap = 4.2
+            top_y = cy - bar_h / 2.0
+            painter.drawRoundedRect(
+                QRectF(cx - gap / 2.0 - bar_w, top_y, bar_w, bar_h), 1.8, 1.8
+            )
+            painter.drawRoundedRect(
+                QRectF(cx + gap / 2.0, top_y, bar_w, bar_h), 1.8, 1.8
+            )
+
+
+class MiniTimerWidget(QWidget):
+    """Versi kecil aplikasi dengan tombol setengah lingkaran bermula dari tepi bawah kotak luar."""
+
+    def __init__(self, main_window: "TicklyPomodoroApp"):
+        super().__init__()
+        self.main_window = main_window
+        self._drag_pos = QPoint()
+
+        self.setWindowTitle("Tickly Mini Timer")
+        self.setFixedSize(356, 166)
+        self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+
+        self._build_ui()
+        self.apply_theme(THEMES[0])
+        self.sync_from_main()
+
+    def _build_ui(self):
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(10, 10, 10, 10)
+        outer.setSpacing(0)
+
+        self.outer_frame = QFrame()
+        self.outer_frame.setObjectName("miniOuterFrame")
+        shadow = QGraphicsDropShadowEffect(self.outer_frame)
+        shadow.setBlurRadius(18.0)
+        shadow.setOffset(0.0, 5.0)
+        shadow.setColor(QColor(0, 0, 0, 145))
+        self.outer_frame.setGraphicsEffect(shadow)
+
+        frame_layout = QVBoxLayout(self.outer_frame)
+        frame_layout.setContentsMargins(12, 8, 12, 10)
+        frame_layout.setSpacing(4)
+
+        top_bar = QHBoxLayout()
+        top_bar.setContentsMargins(0, 0, 0, 0)
+        self.restore_btn = QPushButton("+")
+        self.restore_btn.setObjectName("miniRestoreBtn")
+        self.restore_btn.setFixedSize(24, 24)
+        self.restore_btn.setCursor(Qt.PointingHandCursor)
+        self.restore_btn.setToolTip("Kembali ke tampilan penuh")
+        self.restore_btn.clicked.connect(self._return_to_full_view)
+        top_bar.addWidget(self.restore_btn)
+        top_bar.addStretch()
+        frame_layout.addLayout(top_bar)
+
+        self.cream_box = QFrame()
+        self.cream_box.setObjectName("miniCreamBox")
+        cream_layout = QVBoxLayout(self.cream_box)
+        cream_layout.setContentsMargins(8, 8, 8, 8)
+        cream_layout.setSpacing(0)
+
+        self.dark_screen = QFrame()
+        self.dark_screen.setObjectName("miniDarkScreen")
+        screen_layout = QVBoxLayout(self.dark_screen)
+        screen_layout.setContentsMargins(10, 4, 10, 4)
+
+        self.time_label = QLabel("20 : 00")
+        self.time_label.setObjectName("miniTimeLabel")
+        self.time_label.setAlignment(Qt.AlignCenter)
+        self.time_label.setFont(QFont("Sans Serif", 28, QFont.Bold))
+        screen_layout.addWidget(self.time_label)
+
+        cream_layout.addWidget(self.dark_screen)
+        frame_layout.addWidget(self.cream_box, stretch=1)
+
+        self.half_toggle = MiniHalfCircleToggle(is_playing=False, parent=self.outer_frame)
+        self.half_toggle.clicked.connect(self.main_window._toggle_play_pause)
+        self.half_toggle.raise_()
+
+        outer.addWidget(self.outer_frame)
+        self._position_half_toggle()
+
+    def apply_theme(self, theme: dict):
+        self.outer_frame.setStyleSheet(
+            f"""
+            QFrame#miniOuterFrame {{
+                background-color: {theme["mini_outer_bg"]};
+                border-radius: 18px;
+                border: none;
+            }}
+            QPushButton#miniRestoreBtn {{
+                background-color: {theme["top_btn_bg"]};
+                color: {theme["top_btn_fg"]};
+                border: none;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 0px;
+            }}
+            QPushButton#miniRestoreBtn:hover {{
+                background-color: {theme["top_btn_hover_bg"]};
+                color: {theme["top_btn_hover_fg"]};
+            }}
+            QFrame#miniCreamBox {{
+                background-color: {theme["mini_cream_bg"]};
+                border-radius: 12px;
+                border: none;
+            }}
+            QFrame#miniDarkScreen {{
+                background-color: {theme["mini_screen_bg"]};
+                border-radius: 10px;
+                border: none;
+            }}
+            QLabel#miniTimeLabel {{
+                color: {theme["mini_time_fg"]};
+                background: transparent;
+                border: none;
+            }}
+            """
+        )
+        self.half_toggle.apply_theme_colors(
+            theme["mini_half_bg"],
+            theme["mini_half_hover"],
+            theme["mini_half_icon"],
+        )
+
+    def _position_half_toggle(self):
+        if hasattr(self, "outer_frame") and hasattr(self, "half_toggle"):
+            x = (self.outer_frame.width() - self.half_toggle.width()) // 2
+            y = self.outer_frame.height() - self.half_toggle.height()
+            self.half_toggle.move(max(0, x), max(0, y))
+            self.half_toggle.raise_()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        QTimer.singleShot(0, self._position_half_toggle)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._position_half_toggle()
+
+    def sync_from_main(self):
+        if (
+            self.main_window.is_running
+            or self.main_window.is_paused
+            or self.main_window.phase == "ISTIRAHAT"
+        ):
+            display_text = self.main_window._format_mm_ss(self.main_window.remaining_seconds)
+        else:
+            display_text = f"{self.main_window.study_minutes:02d} : 00"
+        self.time_label.setText(display_text)
+        self.half_toggle.set_playing(self.main_window.is_running)
+
+    def _return_to_full_view(self):
+        self.hide()
+        self.main_window.restore_from_mini()
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self._drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if event.buttons() & Qt.LeftButton and not self._drag_pos.isNull():
+            self.move(event.globalPosition().toPoint() - self._drag_pos)
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        self._drag_pos = QPoint()
+        super().mouseReleaseEvent(event)
+
+
 class StreakBadgeWidget(QWidget):
-    """Logo api streak dengan angka hari beruntun tepat di bawahnya."""
+    """Logo api streak: abu jika 0 (kosong), merah jika aktif."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -243,7 +736,6 @@ class StreakBadgeWidget(QWidget):
 
         cx = self.width() / 2.0
 
-        # Gambar logo api di bagian atas
         flame = QPainterPath()
         flame.moveTo(cx, 3.0)
         flame.cubicTo(cx + 12.0, 9.5, cx + 13.5, 20.5, cx + 8.0, 27.5)
@@ -257,7 +749,6 @@ class StreakBadgeWidget(QWidget):
         painter.setBrush(main_color)
         painter.drawPath(flame)
 
-        # Lidah api bagian dalam
         inner_flame = QPainterPath()
         inner_flame.moveTo(cx + 0.5, 14.0)
         inner_flame.cubicTo(cx + 5.5, 18.0, cx + 5.5, 24.5, cx + 1.0, 27.5)
@@ -268,7 +759,6 @@ class StreakBadgeWidget(QWidget):
         painter.setBrush(inner_color)
         painter.drawPath(inner_flame)
 
-        # Angka hari beruntun tepat di bawah logo
         painter.setPen(main_color)
         font = QFont("Sans Serif", 13, QFont.Bold)
         painter.setFont(font)
@@ -284,6 +774,7 @@ class DayDetailOverlay(QWidget):
         date_str: str,
         entries: list,
         media_images: list,
+        theme: dict,
         on_close_callback=None,
         parent=None,
     ):
@@ -336,7 +827,7 @@ class DayDetailOverlay(QWidget):
         if not loaded_img:
             img_lbl.setText("★")
             img_lbl.setStyleSheet(
-                "color: #8c4f32; font-size: 22px; font-weight: bold; background: transparent;"
+                f"color: {theme['popup_title_fg']}; font-size: 22px; font-weight: bold; background: transparent;"
             )
         layout.addWidget(img_lbl, alignment=Qt.AlignHCenter)
 
@@ -354,33 +845,34 @@ class DayDetailOverlay(QWidget):
         layout.addWidget(scroll, stretch=1)
 
         self.card.setStyleSheet(
-            """
-            QFrame#popupCard {
-                background-color: #e6d4b8;
-                border: 2px solid #8c4f32;
+            f"""
+            QFrame#popupCard {{
+                background-color: {theme["popup_bg"]};
+                border: 2px solid {theme["popup_border"]};
                 border-radius: 14px;
-            }
-            QLabel#popupTitle {
-                color: #8c4f32;
+            }}
+            QLabel#popupTitle {{
+                color: {theme["popup_title_fg"]};
                 font-weight: bold;
                 font-size: 12px;
                 background: transparent;
-            }
-            QPushButton#popupCloseBtn {
-                background-color: #ff8c52;
-                color: #ffffff;
+            }}
+            QPushButton#popupCloseBtn {{
+                background-color: {theme["accent"]};
+                color: {theme["icon_fg"]};
                 border-radius: 11px;
                 font-size: 11px;
                 font-weight: bold;
-            }
-            QPushButton#popupCloseBtn:hover {
-                background-color: #ff6b22;
-            }
-            QLabel#popupBody {
-                color: #1f2937;
+                padding: 0px;
+            }}
+            QPushButton#popupCloseBtn:hover {{
+                background-color: {theme["accent_hover"]};
+            }}
+            QLabel#popupBody {{
+                color: {theme["popup_body_fg"]};
                 font-size: 11px;
                 background: transparent;
-            }
+            }}
             """
         )
 
@@ -430,14 +922,19 @@ class DayDetailOverlay(QWidget):
 
 
 class AppShellWidget(QWidget):
-    """Wadah utama aplikasi yang menggambar latar belakang rounded & merender PNG."""
+    """Wadah utama aplikasi yang menggambar latar belakang tema & merender PNG."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.bg_pixmap = None
+        self.fallback_color = QColor("#25394e")
 
     def set_bg_pixmap(self, pm: QPixmap | None):
         self.bg_pixmap = pm
+        self.update()
+
+    def set_fallback_color(self, hex_color: str):
+        self.fallback_color = QColor(hex_color)
         self.update()
 
     def paintEvent(self, event):
@@ -458,7 +955,7 @@ class AppShellWidget(QWidget):
             y = (self.height() - scaled.height()) // 2
             painter.drawPixmap(x, y, scaled)
         else:
-            painter.fillRect(self.rect(), QColor("#25394e"))
+            painter.fillRect(self.rect(), self.fallback_color)
 
 
 class TicklyPomodoroApp(QMainWindow):
@@ -471,6 +968,10 @@ class TicklyPomodoroApp(QMainWindow):
 
         self._drag_pos = QPoint()
         self._active_popup = None
+        self.mini_widget = None
+
+        self.theme_index = 0
+        self.current_theme = THEMES[self.theme_index]
 
         today = datetime.date.today()
         self.current_year = today.year
@@ -500,12 +1001,12 @@ class TicklyPomodoroApp(QMainWindow):
         self.timer.timeout.connect(self._on_tick)
 
         self._build_ui()
-        self._apply_styles()
+        self._apply_theme(self.current_theme)
         if self.current_bg_pixmap:
             self.app_shell.set_bg_pixmap(self.current_bg_pixmap)
         self._refresh_heatmap()
 
-    # ===================== DRAG JENDELA FRAMELESS =====================
+    # ===================== DRAG & MINI MODE =====================
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
             self._drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
@@ -525,7 +1026,37 @@ class TicklyPomodoroApp(QMainWindow):
         if self._active_popup is not None:
             self._active_popup.reposition()
 
-    # ===================== LATAR BELAKANG & MEDIA PNG =====================
+    def closeEvent(self, event):
+        if self.mini_widget is not None:
+            self.mini_widget.close()
+        super().closeEvent(event)
+
+    def enter_mini_timer(self):
+        if self._active_popup is not None:
+            self._active_popup.dismiss()
+
+        if self.mini_widget is None:
+            self.mini_widget = MiniTimerWidget(self)
+
+        self.mini_widget.apply_theme(self.current_theme)
+        self.mini_widget.sync_from_main()
+        self.mini_widget.move(self.pos() + QPoint(33, 120))
+        self.hide()
+        self.mini_widget.show()
+
+    def restore_from_mini(self):
+        if self.mini_widget is not None:
+            self.move(self.mini_widget.pos() - QPoint(33, 120))
+        self._sync_mini_timer()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+
+    def _sync_mini_timer(self):
+        if self.mini_widget is not None and self.mini_widget.isVisible():
+            self.mini_widget.sync_from_main()
+
+    # ===================== TEMA & LATAR BELAKANG =====================
     def _discover_png_files(self, folder_path: str) -> list:
         os.makedirs(folder_path, exist_ok=True)
         return sorted(
@@ -541,19 +1072,142 @@ class TicklyPomodoroApp(QMainWindow):
             if hasattr(self, "app_shell"):
                 self.app_shell.set_bg_pixmap(pm)
 
-    def _cycle_background(self, step: int):
-        if not self.bg_images:
-            path, _ = QFileDialog.getOpenFileName(
-                self, "Pilih Gambar Latar Belakang (.png)", BG_DIR, "PNG Images (*.png)"
-            )
-            if path:
-                self.bg_images.append(path)
-                self.bg_index = len(self.bg_images) - 1
-                self._load_bg_pixmap(path)
-            return
+    def _cycle_theme_and_background(self, step: int):
+        self.theme_index = (self.theme_index + step) % len(THEMES)
+        self.current_theme = THEMES[self.theme_index]
+        self._apply_theme(self.current_theme)
+        self._refresh_heatmap()
 
-        self.bg_index = (self.bg_index + step) % len(self.bg_images)
-        self._load_bg_pixmap(self.bg_images[self.bg_index])
+        if self.bg_images:
+            self.bg_index = (self.bg_index + step) % len(self.bg_images)
+            self._load_bg_pixmap(self.bg_images[self.bg_index])
+
+    def _apply_theme(self, theme: dict):
+        self.app_shell.set_fallback_color(theme["shell_bg"])
+        self.view_switch.apply_theme_colors(
+            theme["switch_track"],
+            theme["switch_border"],
+            theme["switch_thumb_on"],
+            theme["switch_thumb_off"],
+        )
+        self.prev_bg_btn.apply_theme_colors(theme["accent"], theme["accent_hover"])
+        self.next_bg_btn.apply_theme_colors(theme["accent"], theme["accent_hover"])
+        self.play_pause_btn.apply_theme_colors(
+            theme["accent"], theme["accent_hover"], theme["icon_fg"]
+        )
+
+        if self.mini_widget is not None:
+            self.mini_widget.apply_theme(theme)
+
+        self.setStyleSheet(
+            f"""
+            QWidget {{
+                background-color: transparent;
+                font-family: 'Segoe UI', 'Sans Serif';
+                border: none;
+            }}
+            QPushButton#topCtrlBtn {{
+                background-color: {theme["top_btn_bg"]};
+                color: {theme["top_btn_fg"]};
+                border: none;
+                border-radius: 14px;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 0px;
+            }}
+            QPushButton#topCtrlBtn:hover {{
+                background-color: {theme["top_btn_hover_bg"]};
+                color: {theme["top_btn_hover_fg"]};
+            }}
+            QFrame#retroCard {{
+                background-color: qlineargradient(
+                    x1: 0, y1: 0, x2: 0, y2: 1,
+                    stop: 0.00 {theme["card_top"]},
+                    stop: 0.03 {theme["card_mid"]},
+                    stop: 0.94 {theme["card_mid"]},
+                    stop: 1.00 {theme["card_bot"]}
+                );
+                border-radius: 8px;
+                border: none;
+            }}
+            QLabel#cardHeaderTitle {{
+                color: {theme["header_fg"]};
+                font-weight: bold;
+            }}
+            QLabel#circlePlus {{
+                color: {theme["input_fg"]};
+                border: 1.5px solid {theme["input_fg"]};
+                border-radius: 10px;
+                font-weight: bold;
+                font-size: 12px;
+            }}
+            QLineEdit#underlinedInput {{
+                border: none;
+                border-bottom: 1.2px solid {theme["input_line"]};
+                color: {theme["input_fg"]};
+                font-weight: bold;
+                font-size: 10px;
+                padding: 3px 2px;
+            }}
+            QCheckBox#retroCheckbox {{
+                color: {theme["input_fg"]};
+                font-size: 11px;
+                font-weight: 600;
+                spacing: 6px;
+            }}
+            QCheckBox#retroCheckbox::indicator {{
+                width: 13px;
+                height: 13px;
+                border: 1.4px solid {theme["input_fg"]};
+                border-radius: 2px;
+                background-color: transparent;
+            }}
+            QCheckBox#retroCheckbox::indicator:checked {{
+                background-color: {theme["checkbox_checked"]};
+                border: 1.4px solid {theme["checkbox_border"]};
+            }}
+            QFrame#heatmapFrame {{
+                background-color: {theme["heatmap_box_bg"]};
+                border-radius: 6px;
+                border: none;
+            }}
+            QLabel#dayHeaderLabel {{
+                color: {theme["day_header_fg"]};
+                font-weight: bold;
+                font-size: 10px;
+            }}
+            QLabel#monthTitle {{
+                color: {theme["month_title_fg"]};
+                font-weight: bold;
+                font-size: 11px;
+            }}
+            QPushButton#miniNavBtn {{
+                background-color: {theme["mini_nav_bg"]};
+                color: {theme["mini_nav_fg"]};
+                border-radius: 4px;
+                font-weight: bold;
+                font-size: 10px;
+                padding: 0px;
+            }}
+            QLabel#legendText {{
+                color: {theme["legend_fg"]};
+                font-weight: bold;
+                font-size: 9px;
+            }}
+            QLineEdit#timerBox {{
+                background-color: qlineargradient(
+                    x1: 0, y1: 0, x2: 0, y2: 1,
+                    stop: 0.00 {theme["timer_top"]},
+                    stop: 0.15 {theme["timer_mid"]},
+                    stop: 0.85 {theme["timer_mid"]},
+                    stop: 1.00 {theme["timer_bot"]}
+                );
+                color: {theme["timer_fg"]};
+                border: none;
+                border-radius: 10px;
+            }}
+            """
+        )
 
     # ===================== PENYIMPANAN DATA (JSON) =====================
     def _load_logs(self, today: datetime.date) -> dict:
@@ -583,7 +1237,6 @@ class TicklyPomodoroApp(QMainWindow):
             pass
 
     def _compute_streak(self) -> int:
-        """Hitung hari beruntun belajar; jika ada 1 hari kosong maka streak 0 / terputus."""
         today = datetime.date.today()
         today_str = today.strftime("%Y-%m-%d")
         today_min = sum(item.get("minutes", 0) for item in self.study_logs.get(today_str, []))
@@ -646,17 +1299,27 @@ class TicklyPomodoroApp(QMainWindow):
         root_layout.setContentsMargins(20, 14, 20, 22)
         root_layout.setSpacing(14)
 
-        top_close_bar = QHBoxLayout()
+        top_bar = QHBoxLayout()
+        top_bar.setContentsMargins(0, 0, 0, 0)
+
+        self.minimize_btn = QPushButton("−")
+        self.minimize_btn.setObjectName("topCtrlBtn")
+        self.minimize_btn.setFixedSize(28, 28)
+        self.minimize_btn.setCursor(Qt.PointingHandCursor)
+        self.minimize_btn.setToolTip("Minimize ke widget timer kecil")
+        self.minimize_btn.clicked.connect(self.enter_mini_timer)
+
         self.close_app_btn = QPushButton("✕")
-        self.close_app_btn.setObjectName("closeAppBtn")
-        self.close_app_btn.setFixedSize(26, 26)
+        self.close_app_btn.setObjectName("topCtrlBtn")
+        self.close_app_btn.setFixedSize(28, 28)
         self.close_app_btn.setCursor(Qt.PointingHandCursor)
         self.close_app_btn.setToolTip("Tutup aplikasi")
         self.close_app_btn.clicked.connect(self.close)
 
-        top_close_bar.addWidget(self.close_app_btn)
-        top_close_bar.addStretch()
-        root_layout.addLayout(top_close_bar)
+        top_bar.addWidget(self.minimize_btn)
+        top_bar.addStretch()
+        top_bar.addWidget(self.close_app_btn)
+        root_layout.addLayout(top_bar)
 
         self.card_frame = QFrame()
         self.card_frame.setObjectName("retroCard")
@@ -712,7 +1375,7 @@ class TicklyPomodoroApp(QMainWindow):
         self.prev_bg_btn = SideTriangleButton("left")
         self.prev_bg_btn.setFixedSize(46, 76)
         self.prev_bg_btn.setGraphicsEffect(self._create_shadow(blur=10.0, offset_y=3.0, alpha=95))
-        self.prev_bg_btn.clicked.connect(lambda: self._cycle_background(-1))
+        self.prev_bg_btn.clicked.connect(lambda: self._cycle_theme_and_background(-1))
 
         self.play_pause_btn = CenterPlayPauseButton(is_playing=False)
         self.play_pause_btn.setFixedSize(76, 76)
@@ -724,7 +1387,7 @@ class TicklyPomodoroApp(QMainWindow):
         self.next_bg_btn = SideTriangleButton("right")
         self.next_bg_btn.setFixedSize(46, 76)
         self.next_bg_btn.setGraphicsEffect(self._create_shadow(blur=10.0, offset_y=3.0, alpha=95))
-        self.next_bg_btn.clicked.connect(lambda: self._cycle_background(1))
+        self.next_bg_btn.clicked.connect(lambda: self._cycle_theme_and_background(1))
 
         main_ctrl_row.addWidget(self.prev_bg_btn)
         main_ctrl_row.addWidget(self.play_pause_btn)
@@ -831,28 +1494,36 @@ class TicklyPomodoroApp(QMainWindow):
 
         layout.addWidget(self.heatmap_box)
 
-        legend_row = QHBoxLayout()
-        legend_row.setSpacing(4)
-        legend_row.addStretch()
-        less_lbl = QLabel("Less")
-        less_lbl.setObjectName("legendText")
-        legend_row.addWidget(less_lbl)
-
-        for color in ["#d9d9d9", "#ffb38a", "#ff9159", "#ff742e", "#ff5e0e"]:
-            box = QFrame()
-            box.setFixedSize(12, 12)
-            box.setStyleSheet(f"background-color: {color}; border-radius: 2px;")
-            legend_row.addWidget(box)
-
-        more_lbl = QLabel("More")
-        more_lbl.setObjectName("legendText")
-        legend_row.addWidget(more_lbl)
-        legend_row.addStretch()
-        layout.addLayout(legend_row)
+        self.legend_row = QHBoxLayout()
+        self.legend_row.setSpacing(4)
+        layout.addLayout(self.legend_row)
+        self._rebuild_legend()
 
         self.streak_widget = StreakBadgeWidget()
         layout.addWidget(self.streak_widget, alignment=Qt.AlignHCenter)
         return page
+
+    def _rebuild_legend(self):
+        while self.legend_row.count():
+            item = self.legend_row.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+
+        self.legend_row.addStretch()
+        less_lbl = QLabel("Less")
+        less_lbl.setObjectName("legendText")
+        self.legend_row.addWidget(less_lbl)
+
+        for color in self.current_theme["heatmap_levels"]:
+            box = QFrame()
+            box.setFixedSize(12, 12)
+            box.setStyleSheet(f"background-color: {color}; border-radius: 2px;")
+            self.legend_row.addWidget(box)
+
+        more_lbl = QLabel("More")
+        more_lbl.setObjectName("legendText")
+        self.legend_row.addWidget(more_lbl)
+        self.legend_row.addStretch()
 
     # ===================== INTERAKSI & EVENT =====================
     def _add_goal_checkbox(self):
@@ -892,6 +1563,7 @@ class TicklyPomodoroApp(QMainWindow):
         self.phase = "BELAJAR"
         self.is_paused = False
         self.remaining_seconds = self.study_total_seconds
+        self._sync_mini_timer()
 
     def _toggle_play_pause(self):
         if not self.is_running:
@@ -914,10 +1586,13 @@ class TicklyPomodoroApp(QMainWindow):
             self.is_paused = True
             self.play_pause_btn.set_playing(False)
 
+        self._sync_mini_timer()
+
     def _on_tick(self):
         if self.remaining_seconds > 0:
             self.remaining_seconds -= 1
             self.time_display_input.setText(self._format_mm_ss(self.remaining_seconds))
+            self._sync_mini_timer()
             return
 
         self.timer.stop()
@@ -951,19 +1626,24 @@ class TicklyPomodoroApp(QMainWindow):
             self.time_display_input.setText(str(self.study_minutes))
             self.play_pause_btn.set_playing(False)
 
+        self._sync_mini_timer()
+
     # ===================== HEATMAP, STREAK & POP-UP =====================
     def _grade_color(self, total_minutes: int) -> str:
+        levels = self.current_theme["heatmap_levels"]
         if total_minutes <= 0:
-            return "#d9d9d9"
+            return levels[0]
         if total_minutes < 25:
-            return "#ffb38a"
+            return levels[1]
         if total_minutes < 50:
-            return "#ff9159"
+            return levels[2]
         if total_minutes < 90:
-            return "#ff742e"
-        return "#ff5e0e"
+            return levels[3]
+        return levels[4]
 
     def _refresh_heatmap(self):
+        self._rebuild_legend()
+
         while self.heatmap_grid.count():
             item = self.heatmap_grid.takeAt(0)
             if item.widget():
@@ -974,6 +1654,8 @@ class TicklyPomodoroApp(QMainWindow):
 
         cal = calendar.Calendar(firstweekday=6)
         month_days = cal.monthdayscalendar(self.current_year, self.current_month)
+        num_fg = self.current_theme["heatmap_num_fg"]
+        accent_fg = self.current_theme["day_header_fg"]
 
         for row_idx, week in enumerate(month_days):
             for col_idx, day_num in enumerate(week):
@@ -990,7 +1672,7 @@ class TicklyPomodoroApp(QMainWindow):
                 bg_color = self._grade_color(total_min)
 
                 border = (
-                    "1.5px solid #ffffff"
+                    f"1.5px solid {accent_fg}"
                     if date_str == self.selected_date_str
                     else "none"
                 )
@@ -1002,14 +1684,14 @@ class TicklyPomodoroApp(QMainWindow):
                     f"""
                     QPushButton {{
                         background-color: {bg_color};
-                        color: #25394e;
+                        color: {num_fg};
                         border: {border};
                         border-radius: 3px;
                         font-size: 10px;
                         font-weight: bold;
                     }}
                     QPushButton:hover {{
-                        border: 1.5px solid #ffffff;
+                        border: 1.5px solid {accent_fg};
                     }}
                     """
                 )
@@ -1037,6 +1719,7 @@ class TicklyPomodoroApp(QMainWindow):
             date_str=date_str,
             entries=day_entries,
             media_images=self.media_images,
+            theme=self.current_theme,
             on_close_callback=self._close_popup_and_clear_blur,
             parent=self.app_shell,
         )
@@ -1064,116 +1747,6 @@ class TicklyPomodoroApp(QMainWindow):
         else:
             self.current_month += 1
         self._refresh_heatmap()
-
-    # ===================== STYLING =====================
-    def _apply_styles(self):
-        self.setStyleSheet(
-            """
-            QWidget {
-                background-color: transparent;
-                font-family: 'Segoe UI', 'Sans Serif';
-                border: none;
-            }
-            QPushButton#closeAppBtn {
-                background-color: #e6d4b8;
-                color: #8c4f32;
-                border: none;
-                border-radius: 13px;
-                font-size: 12px;
-                font-weight: bold;
-            }
-            QPushButton#closeAppBtn:hover {
-                background-color: #ff8c52;
-                color: #ffffff;
-            }
-            QFrame#retroCard {
-                background-color: qlineargradient(
-                    x1: 0, y1: 0, x2: 0, y2: 1,
-                    stop: 0.00 #cbb696,
-                    stop: 0.03 #e6d4b8,
-                    stop: 0.94 #e6d4b8,
-                    stop: 1.00 #bfa886
-                );
-                border-radius: 8px;
-                border: none;
-            }
-            QLabel#cardHeaderTitle {
-                color: #8c4f32;
-                font-weight: bold;
-            }
-            QLabel#circlePlus {
-                color: #1f2937;
-                border: 1.5px solid #1f2937;
-                border-radius: 10px;
-                font-weight: bold;
-                font-size: 12px;
-            }
-            QLineEdit#underlinedInput {
-                border: none;
-                border-bottom: 1.2px solid #4b4237;
-                color: #1f2937;
-                font-weight: bold;
-                font-size: 10px;
-                padding: 3px 2px;
-            }
-            QCheckBox#retroCheckbox {
-                color: #1f2937;
-                font-size: 11px;
-                font-weight: 600;
-                spacing: 6px;
-            }
-            QCheckBox#retroCheckbox::indicator {
-                width: 13px;
-                height: 13px;
-                border: 1.4px solid #1f2937;
-                border-radius: 2px;
-                background-color: transparent;
-            }
-            QCheckBox#retroCheckbox::indicator:checked {
-                background-color: #ff7e3e;
-                border: 1.4px solid #8c4f32;
-            }
-            QFrame#heatmapFrame {
-                background-color: #25394e;
-                border-radius: 6px;
-                border: none;
-            }
-            QLabel#dayHeaderLabel {
-                color: #ff8c52;
-                font-weight: bold;
-                font-size: 10px;
-            }
-            QLabel#monthTitle {
-                color: #8c4f32;
-                font-weight: bold;
-                font-size: 11px;
-            }
-            QPushButton#miniNavBtn {
-                background-color: #cbb594;
-                color: #1f2937;
-                border-radius: 4px;
-                font-weight: bold;
-                font-size: 10px;
-            }
-            QLabel#legendText {
-                color: #8c4f32;
-                font-weight: bold;
-                font-size: 9px;
-            }
-            QLineEdit#timerBox {
-                background-color: qlineargradient(
-                    x1: 0, y1: 0, x2: 0, y2: 1,
-                    stop: 0.00 #cbb696,
-                    stop: 0.15 #e6d4b8,
-                    stop: 0.85 #e6d4b8,
-                    stop: 1.00 #bfa886
-                );
-                color: #8c4f32;
-                border: none;
-                border-radius: 10px;
-            }
-            """
-        )
 
 
 if __name__ == "__main__":

@@ -6,9 +6,9 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 
 | 1 | 2 | 3 | 4 | 5 |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="assets/01.png" width="150" /> | <img src="assets/02.png" width="150" /> | <img src="assets/03.png" width="150" /> | <img src="assets/04.png" width="150" /> | <img src="assets/05.png" width="150" /> |
-| <img src="assets/06.png" width="150" /> | <img src="assets/07.png" width="150" /> | <img src="assets/08.png" width="150" /> | <img src="assets/09.png" width="150" /> | <img src="assets/10.png" width="150" /> |
-| <img src="assets/11.png" width="150" /> | <img src="assets/12.png" width="150" /> | <img src="assets/13.png" width="150" /> | <img src="assets/14.png" width="150" /> | <img src="assets/15.png" width="150" /> |
+| <img src="GANTI_PATH_01.png" width="140" alt="UI 1" /> | <img src="GANTI_PATH_02.png" width="140" alt="UI 2" /> | <img src="GANTI_PATH_03.png" width="140" alt="UI 3" /> | <img src="GANTI_PATH_04.png" width="140" alt="UI 4" /> | <img src="GANTI_PATH_05.png" width="140" alt="UI 5" /> |
+| <img src="GANTI_PATH_06.png" width="140" alt="UI 6" /> | <img src="GANTI_PATH_07.png" width="140" alt="UI 7" /> | <img src="GANTI_PATH_08.png" width="140" alt="UI 8" /> | <img src="GANTI_PATH_09.png" width="140" alt="UI 9" /> | <img src="GANTI_PATH_10.png" width="140" alt="UI 10" /> |
+| <img src="GANTI_PATH_11.png" width="140" alt="UI 11" /> | <img src="GANTI_PATH_12.png" width="140" alt="UI 12" /> | <img src="GANTI_PATH_13.png" width="140" alt="UI 13" /> | <img src="GANTI_PATH_14.png" width="140" alt="UI 14" /> | <img src="GANTI_PATH_15.png" width="140" alt="UI 15" /> |
 
 ## Features
 

@@ -120,4 +120,4 @@ Delete this file if you want to start your progress over from scratch.
 
 ## Author
 
-Made by **<Ryan Teja A., Prayoga Aliffiant F. A.>** (<Process Team>).
+Made by **<Ryan Teja A., Prayoga Aliffiant F. A.>** (**<Process Team>**).

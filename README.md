@@ -12,7 +12,7 @@ Screenshot the apps
 - **Monthly progress heatmap**: each day is colored by your total study minutes, with month-to-month navigation.
 - **Daily details**: click a date on the heatmap to open a popup showing the topics, duration, and goals you completed.
 - **Study streak**: counts how many days in a row you have studied.
-- **5 color themes** that change together with the background: Navy Lime, Navy Orange, Plum Blush, Mint Gold, and Mono Ink.
+- **5 color themes** that change together with the background: Midnight Dream, Twilight, Candy, Lemon, and Mono.
 - **Mini timer**: shrink the app into a small timer widget so it doesn't get in your way while studying.
 - **Local data storage** in a JSON file, with no account and no internet required.
 

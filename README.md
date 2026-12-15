@@ -2,13 +2,13 @@
 
 A tiny desktop app for studying with the Pomodoro technique while tracking your progress through a **daily heatmap** and a **streak**. Built with Python and PySide6 (Qt).
 
-## UI Apps
+## UI Application Themes & Views
 
-| 1 | 2 | 3 | 4 | 5 |
+| Dark Navy & Olive | Navy & Warm Cream | Mint & Yellow | Lavender & Purple | Monochrome Tribal |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="GANTI_PATH_01.png" width="140" alt="UI 1" /> | <img src="GANTI_PATH_02.png" width="140" alt="UI 2" /> | <img src="GANTI_PATH_03.png" width="140" alt="UI 3" /> | <img src="GANTI_PATH_04.png" width="140" alt="UI 4" /> | <img src="GANTI_PATH_05.png" width="140" alt="UI 5" /> |
-| <img src="GANTI_PATH_06.png" width="140" alt="UI 6" /> | <img src="GANTI_PATH_07.png" width="140" alt="UI 7" /> | <img src="GANTI_PATH_08.png" width="140" alt="UI 8" /> | <img src="GANTI_PATH_09.png" width="140" alt="UI 9" /> | <img src="GANTI_PATH_10.png" width="140" alt="UI 10" /> |
-| <img src="GANTI_PATH_11.png" width="140" alt="UI 11" /> | <img src="GANTI_PATH_12.png" width="140" alt="UI 12" /> | <img src="GANTI_PATH_13.png" width="140" alt="UI 13" /> | <img src="GANTI_PATH_14.png" width="140" alt="UI 14" /> | <img src="GANTI_PATH_15.png" width="140" alt="UI 15" /> |
+| <img src="assets/Screenshot%202026-12-15%20182602.png" alt="Dark Navy & Olive Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182612.png" alt="Navy & Warm Cream Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181925.png" alt="Mint & Yellow Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182619.png" alt="Lavender & Purple Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182552.png" alt="Monochrome Tribal Task" width="160" /> |
+| <img src="assets/Screenshot%202026-12-15%20181720.png" alt="Dark Navy & Olive Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181908.png" alt="Navy & Warm Cream Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182638.png" alt="Mint & Yellow Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182646.png" alt="Lavender & Purple Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182703.png" alt="Monochrome Tribal Progress" width="160" /> |
+| <img src="assets/Screenshot%202026-12-15%20182008.png" alt="Dark Navy & Olive Mini Timer" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182015.png" alt="Navy & Warm Cream Mini Timer" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181950.png" alt="Mint & Yellow Mini Timer" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182023.png" alt="Lavender & Purple Mini Timer" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181959.png" alt="Monochrome Tribal Mini Timer" width="160" /> |
 
 ## Features
 

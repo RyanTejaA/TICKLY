@@ -125,4 +125,4 @@ Delete this file if you want to start your progress over from scratch.
 
 ## Author
 
-Made by **<Ryan Teja A., Prayoga Aliffiant F. A., Lidenia A. N. Paulina F. D. S.>**.
+Made by **<Ryan Teja A.(145), Prayoga Aliffiant F. A.(120), Lidenia A. N. Paulina F. D. S.(187)>**.

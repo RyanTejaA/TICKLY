@@ -7,6 +7,7 @@ import sys
 from PySide6.QtCore import (
     Property,
     QEasingCurve,
+    QEvent,
     QPoint,
     QPointF,
     QPropertyAnimation,
@@ -39,6 +40,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -49,6 +51,13 @@ BG_DIR = "backgrounds"
 MEDIA_DIR = "assets"
 APP_CORNER_RADIUS = 26.0
 SHADOW_MARGIN = 14
+
+MINI_FRAME_W = 340
+MINI_SCALE = MINI_FRAME_W / 605.0
+
+
+def mini_px(figma_value: float) -> int:
+    return max(1, round(figma_value * MINI_SCALE))
 
 THEMES = [
     {
@@ -86,10 +95,10 @@ THEMES = [
         "accent_hover": "#283141",
         "icon_fg": "#e8f5e9",
         "mini_outer_bg": "#25394e",
-        "mini_cream_bg": "#b9d89c",
-        "mini_screen_bg": "#25394e",
-        "mini_time_fg": "#b9d89c",
-        "mini_half_bg": "#b9d89c",
+        "mini_cream_bg": "#3F4D67",
+        "mini_screen_bg": "#B7D894",
+        "mini_time_fg": "#000000",
+        "mini_half_bg": "#E0F8C7",
         "mini_half_hover": "#a3c684",
         "mini_half_icon": "#25394e",
         "popup_bg": "#b9d89c",
@@ -178,9 +187,9 @@ THEMES = [
         "accent_hover": "#7b3b8a",
         "icon_fg": "#f7e6f0",
         "mini_outer_bg": "#4b2354",
-        "mini_cream_bg": "#e7c6dc",
-        "mini_screen_bg": "#f7eef5",
-        "mini_time_fg": "#6a2c70",
+        "mini_cream_bg": "#E5C4D5",
+        "mini_screen_bg": "#F8F4E9",
+        "mini_time_fg": "#935073",
         "mini_half_bg": "#4b2354",
         "mini_half_hover": "#6a2c70",
         "mini_half_icon": "#f7e6f0",
@@ -225,7 +234,7 @@ THEMES = [
         "icon_fg": "#111827",
         "mini_outer_bg": "#8fae96",
         "mini_cream_bg": "#cdeed2",
-        "mini_screen_bg": "#eef9f0",
+        "mini_screen_bg": "#F8F4E9",
         "mini_time_fg": "#111827",
         "mini_half_bg": "#f7c242",
         "mini_half_hover": "#eab308",
@@ -260,7 +269,7 @@ THEMES = [
         "mini_nav_bg": "#bdbdbd",
         "mini_nav_fg": "#111111",
         "legend_fg": "#111111",
-        "heatmap_levels": ["#f3f4f6", "#d1d5db", "#9ca3af", "#4b5563", "#111111"],
+        "heatmap_levels": ["#f3f4f6", "#b9baba", "#9ca3af", "#4b5563", "#111111"],
         "heatmap_num_fg": "#111111",
         "timer_top": "#cfd4dc",
         "timer_mid": "#dfe3e8",
@@ -488,7 +497,7 @@ class MiniHalfCircleToggle(QPushButton):
         super().__init__(parent)
         self.is_playing = is_playing
         self.setCursor(Qt.PointingHandCursor)
-        self.setFixedSize(76, 36)
+        self.setFixedSize(mini_px(125), mini_px(61))
         self._fill_color = QColor("#f28282")
         self._hover_color = QColor("#ff7b7b")
         self._icon_color = QColor("#e6d4b8")
@@ -522,34 +531,121 @@ class MiniHalfCircleToggle(QPushButton):
         painter.drawPath(path)
 
         cx = w / 2.0
-        cy = h * 0.66
+        cy = h * 0.62
         painter.setBrush(self._icon_color)
 
         if not self.is_playing:
-            tri_h = 15.0
-            tri_w = 13.0
-            p_top = QPointF(cx - tri_w / 2.0 + 1.5, cy - tri_h / 2.0)
-            p_right = QPointF(cx + tri_w / 2.0 + 1.5, cy)
-            p_bot = QPointF(cx - tri_w / 2.0 + 1.5, cy + tri_h / 2.0)
-
+            tri_h = h * 0.58
+            tri_w = tri_h * 0.88
+            off = tri_w * 0.10
             tri = QPainterPath()
-            tri.moveTo(p_top)
-            tri.lineTo(p_right)
-            tri.lineTo(p_bot)
+            tri.moveTo(cx - tri_w / 2.0 + off, cy - tri_h / 2.0)
+            tri.lineTo(cx + tri_w / 2.0 + off, cy)
+            tri.lineTo(cx - tri_w / 2.0 + off, cy + tri_h / 2.0)
             tri.closeSubpath()
             painter.drawPath(tri)
         else:
-            bar_h = 15.0
-            bar_w = 4.5
-            gap = 4.2
+            bar_h = h * 0.58
+            bar_w = h * 0.17
+            gap = h * 0.15
             top_y = cy - bar_h / 2.0
             painter.drawRoundedRect(
-                QRectF(cx - gap / 2.0 - bar_w, top_y, bar_w, bar_h), 1.8, 1.8
+                QRectF(cx - gap / 2.0 - bar_w, top_y, bar_w, bar_h), 2.0, 2.0
             )
             painter.drawRoundedRect(
-                QRectF(cx + gap / 2.0, top_y, bar_w, bar_h), 1.8, 1.8
+                QRectF(cx + gap / 2.0, top_y, bar_w, bar_h), 2.0, 2.0
             )
 
+
+class ResetButton(QPushButton):
+    """Tombol pill lebar dengan ikon dua panah untuk reset timer."""
+
+    def __init__(self, text: str = "RESET", parent=None):
+        super().__init__(parent)
+        self._label = text
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFixedHeight(34)
+        self.setMinimumWidth(140)
+        self.setMaximumWidth(220)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+
+        self._bg = QColor("#e6d4b8")
+        self._fg = QColor("#8c4f32")
+        self._hover = QColor("#ff8c52")
+        self._hover_fg = QColor("#ffffff")
+
+    def apply_theme_colors(self, bg, fg, hover_bg, hover_fg):
+        self._bg = QColor(bg)
+        self._fg = QColor(fg)
+        self._hover = QColor(hover_bg)
+        self._hover_fg = QColor(hover_fg)
+        self.update()
+
+    def _draw_repeat_icon(self, painter: QPainter, rect: QRectF, color: QColor):
+        l, t, w, h = rect.left(), rect.top(), rect.width(), rect.height()
+        r, b = l + w, t + h
+        cy = t + h / 2.0
+        head_w, head_h = 6.0, 3.6
+
+        painter.setBrush(Qt.NoBrush)
+        painter.setPen(QPen(color, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+
+        upper = QPainterPath()
+        upper.moveTo(l + 1.0, cy - 1.0)
+        upper.quadTo(l + 1.0, t + 2.0, l + 6.0, t + 2.0)
+        upper.lineTo(r - 5.0, t + 2.0)
+        painter.drawPath(upper)
+
+        lower = QPainterPath()
+        lower.moveTo(r - 1.0, cy + 1.0)
+        lower.quadTo(r - 1.0, b - 2.0, r - 6.0, b - 2.0)
+        lower.lineTo(l + 5.0, b - 2.0)
+        painter.drawPath(lower)
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(color)
+
+        tip_r = QPainterPath()
+        tip_r.moveTo(r, t + 2.0)
+        tip_r.lineTo(r - head_w, t + 2.0 - head_h)
+        tip_r.lineTo(r - head_w, t + 2.0 + head_h)
+        tip_r.closeSubpath()
+        painter.drawPath(tip_r)
+
+        tip_l = QPainterPath()
+        tip_l.moveTo(l, b - 2.0)
+        tip_l.lineTo(l + head_w, b - 2.0 - head_h)
+        tip_l.lineTo(l + head_w, b - 2.0 + head_h)
+        tip_l.closeSubpath()
+        painter.drawPath(tip_l)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+
+        hovered = self.underMouse()
+        bg = self._hover if hovered else self._bg
+        if self.isDown():
+            bg = bg.darker(112)
+        fg = self._hover_fg if hovered else self._fg
+
+        rect = QRectF(self.rect()).adjusted(1, 1, -1, -1)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(bg)
+        painter.drawRoundedRect(rect, rect.height() / 2.0, rect.height() / 2.0)
+
+        font = QFont("Sans Serif", 9, QFont.Bold)
+        painter.setFont(font)
+        text_w = painter.fontMetrics().horizontalAdvance(self._label)
+        icon_w, icon_h, gap = 24.0, 16.0, 8.0
+        start_x = rect.center().x() - (icon_w + gap + text_w) / 2.0
+
+        icon_rect = QRectF(start_x, rect.center().y() - icon_h / 2.0, icon_w, icon_h)
+        self._draw_repeat_icon(painter, icon_rect, fg)
+
+        painter.setPen(fg)
+        text_rect = QRectF(start_x + icon_w + gap, rect.top(), text_w + 2, rect.height())
+        painter.drawText(text_rect, Qt.AlignVCenter | Qt.AlignLeft, self._label)
 
 class MiniTimerWidget(QWidget):
     """Versi kecil aplikasi dengan tombol setengah lingkaran bermula dari tepi bawah kotak luar."""
@@ -560,7 +656,7 @@ class MiniTimerWidget(QWidget):
         self._drag_pos = QPoint()
 
         self.setWindowTitle("Tickly Mini Timer")
-        self.setFixedSize(356, 166)
+        self.setFixedSize(mini_px(605) + 20, mini_px(226) + 20)
         self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
         self.setAttribute(Qt.WA_TranslucentBackground, True)
 
@@ -582,40 +678,40 @@ class MiniTimerWidget(QWidget):
         self.outer_frame.setGraphicsEffect(shadow)
 
         frame_layout = QVBoxLayout(self.outer_frame)
-        frame_layout.setContentsMargins(12, 8, 12, 10)
-        frame_layout.setSpacing(4)
-
-        top_bar = QHBoxLayout()
-        top_bar.setContentsMargins(0, 0, 0, 0)
-        self.restore_btn = QPushButton("+")
-        self.restore_btn.setObjectName("miniRestoreBtn")
-        self.restore_btn.setFixedSize(24, 24)
-        self.restore_btn.setCursor(Qt.PointingHandCursor)
-        self.restore_btn.setToolTip("Kembali ke tampilan penuh")
-        self.restore_btn.clicked.connect(self._return_to_full_view)
-        top_bar.addWidget(self.restore_btn)
-        top_bar.addStretch()
-        frame_layout.addLayout(top_bar)
+        frame_layout.setContentsMargins(mini_px(54), mini_px(20), mini_px(54), mini_px(20))
+        frame_layout.setSpacing(0)
 
         self.cream_box = QFrame()
         self.cream_box.setObjectName("miniCreamBox")
         cream_layout = QVBoxLayout(self.cream_box)
-        cream_layout.setContentsMargins(8, 8, 8, 8)
+        cream_layout.setContentsMargins(mini_px(47), mini_px(17), mini_px(47), mini_px(23))
         cream_layout.setSpacing(0)
 
         self.dark_screen = QFrame()
         self.dark_screen.setObjectName("miniDarkScreen")
         screen_layout = QVBoxLayout(self.dark_screen)
-        screen_layout.setContentsMargins(10, 4, 10, 4)
+        screen_layout.setContentsMargins(0, 0, 0, 0)
 
         self.time_label = QLabel("20 : 00")
         self.time_label.setObjectName("miniTimeLabel")
         self.time_label.setAlignment(Qt.AlignCenter)
-        self.time_label.setFont(QFont("Sans Serif", 28, QFont.Bold))
+        time_font = QFont("Sans Serif")
+        time_font.setPixelSize(mini_px(105))
+        time_font.setBold(True)
+        self.time_label.setFont(time_font)
         screen_layout.addWidget(self.time_label)
 
         cream_layout.addWidget(self.dark_screen)
         frame_layout.addWidget(self.cream_box, stretch=1)
+
+        self.restore_btn = QPushButton("+", self.outer_frame)
+        self.restore_btn.setObjectName("miniRestoreBtn")
+        self.restore_btn.setFixedSize(mini_px(40), mini_px(40))
+        self.restore_btn.setCursor(Qt.PointingHandCursor)
+        self.restore_btn.setToolTip("Kembali ke tampilan penuh")
+        self.restore_btn.clicked.connect(self._return_to_full_view)
+        self.restore_btn.move(mini_px(8), mini_px(6))
+        self.restore_btn.raise_()
 
         self.half_toggle = MiniHalfCircleToggle(is_playing=False, parent=self.outer_frame)
         self.half_toggle.clicked.connect(self.main_window._toggle_play_pause)
@@ -629,15 +725,15 @@ class MiniTimerWidget(QWidget):
             f"""
             QFrame#miniOuterFrame {{
                 background-color: {theme["mini_outer_bg"]};
-                border-radius: 18px;
+                border-radius: {mini_px(26)}px;
                 border: none;
             }}
             QPushButton#miniRestoreBtn {{
                 background-color: {theme["top_btn_bg"]};
                 color: {theme["top_btn_fg"]};
                 border: none;
-                border-radius: 12px;
-                font-size: 14px;
+                border-radius: {mini_px(20)}px;
+                font-size: {max(10, mini_px(26))}px;
                 font-weight: bold;
                 padding: 0px;
             }}
@@ -647,12 +743,12 @@ class MiniTimerWidget(QWidget):
             }}
             QFrame#miniCreamBox {{
                 background-color: {theme["mini_cream_bg"]};
-                border-radius: 12px;
+                border-radius: {mini_px(22)}px;
                 border: none;
             }}
             QFrame#miniDarkScreen {{
                 background-color: {theme["mini_screen_bg"]};
-                border-radius: 10px;
+                border-radius: {mini_px(20)}px;
                 border: none;
             }}
             QLabel#miniTimeLabel {{
@@ -962,7 +1058,7 @@ class TicklyPomodoroApp(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Tickly Pomodoro & Progress Tracker")
-        self.setFixedSize(354 + SHADOW_MARGIN * 2, 650 + SHADOW_MARGIN * 2)
+        self.setFixedSize(354 + SHADOW_MARGIN * 2, 690 + SHADOW_MARGIN * 2)
         self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint)
         self.setAttribute(Qt.WA_TranslucentBackground, True)
 
@@ -1006,7 +1102,7 @@ class TicklyPomodoroApp(QMainWindow):
             self.app_shell.set_bg_pixmap(self.current_bg_pixmap)
         self._refresh_heatmap()
 
-    # ===================== DRAG & MINI MODE =====================
+    # Timer Mode
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
             self._drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
@@ -1056,7 +1152,7 @@ class TicklyPomodoroApp(QMainWindow):
         if self.mini_widget is not None and self.mini_widget.isVisible():
             self.mini_widget.sync_from_main()
 
-    # ===================== TEMA & LATAR BELAKANG =====================
+    # THEMES
     def _discover_png_files(self, folder_path: str) -> list:
         os.makedirs(folder_path, exist_ok=True)
         return sorted(
@@ -1094,6 +1190,13 @@ class TicklyPomodoroApp(QMainWindow):
         self.next_bg_btn.apply_theme_colors(theme["accent"], theme["accent_hover"])
         self.play_pause_btn.apply_theme_colors(
             theme["accent"], theme["accent_hover"], theme["icon_fg"]
+        )
+
+        self.reset_btn.apply_theme_colors(
+            theme["top_btn_bg"],
+            theme["top_btn_fg"],
+            theme["top_btn_hover_bg"],
+            theme["top_btn_hover_fg"],
         )
 
         if self.mini_widget is not None:
@@ -1209,7 +1312,7 @@ class TicklyPomodoroApp(QMainWindow):
             """
         )
 
-    # ===================== PENYIMPANAN DATA (JSON) =====================
+    # Data
     def _load_logs(self, today: datetime.date) -> dict:
         if os.path.exists(LOG_FILE):
             try:
@@ -1262,13 +1365,16 @@ class TicklyPomodoroApp(QMainWindow):
                 break
         return streak
 
-    # ===================== LOGIKA WAKTU & RASIO 1:4 =====================
+    # tIMER lOGIC
     def _calc_break_seconds(self, study_min: int) -> int:
-        return max(1, round((study_min * 60) / 4))
+        return max(1, round((study_min * 60) / 5))
 
     def _format_mm_ss(self, seconds: int) -> str:
         mins, secs = divmod(max(0, seconds), 60)
         return f"{mins:02d} : {secs:02d}"
+
+    def _show_idle_time(self):
+        self.time_display_input.setText(f"{self.study_minutes:02d} : 00")
 
     def _create_shadow(self, blur: float = 18.0, offset_y: float = 5.0, alpha: int = 120):
         shadow = QGraphicsDropShadowEffect(self)
@@ -1277,7 +1383,7 @@ class TicklyPomodoroApp(QMainWindow):
         shadow.setColor(QColor(0, 0, 0, alpha))
         return shadow
 
-    # ===================== KONSTRUKSI GUI =====================
+    # GUI
     def _build_ui(self):
         outer_transparent = QWidget()
         self.setCentralWidget(outer_transparent)
@@ -1289,7 +1395,7 @@ class TicklyPomodoroApp(QMainWindow):
         outer_layout.setSpacing(0)
 
         self.app_shell = AppShellWidget()
-        self.app_shell.setGraphicsEffect(self._create_shadow(blur=22.0, offset_y=4.0, alpha=145))
+        self.app_shell.setGraphicsEffect(self._create_shadow(blur=22.0, offset_y=4.0, alpha=255))
         outer_layout.addWidget(self.app_shell)
 
         self.main_content_widget = QWidget(self.app_shell)
@@ -1354,7 +1460,7 @@ class TicklyPomodoroApp(QMainWindow):
         root_layout.addWidget(self.card_frame, alignment=Qt.AlignCenter)
         root_layout.addStretch(1)
 
-        self.time_display_input = QLineEdit(str(self.study_minutes))
+        self.time_display_input = QLineEdit(f"{self.study_minutes:02d} : 00")
         self.time_display_input.setObjectName("timerBox")
         self.time_display_input.setFixedSize(168, 52)
         self.time_display_input.setAlignment(Qt.AlignCenter)
@@ -1364,6 +1470,8 @@ class TicklyPomodoroApp(QMainWindow):
             self._create_shadow(blur=12.0, offset_y=4.0, alpha=110)
         )
         self.time_display_input.textEdited.connect(self._on_time_text_edited)
+        self.time_display_input.installEventFilter(self)
+        self.time_display_input.editingFinished.connect(self._on_time_edit_finished)
         root_layout.addWidget(self.time_display_input, alignment=Qt.AlignCenter)
 
         root_layout.addStretch(1)
@@ -1393,6 +1501,16 @@ class TicklyPomodoroApp(QMainWindow):
         main_ctrl_row.addWidget(self.play_pause_btn)
         main_ctrl_row.addWidget(self.next_bg_btn)
         root_layout.addLayout(main_ctrl_row)
+
+        self.reset_btn = ResetButton("RESET")
+        self.reset_btn.setToolTip("Reset timer ke awal")
+        self.reset_btn.setGraphicsEffect(self._create_shadow(blur=10.0, offset_y=3.0, alpha=95))
+        self.reset_btn.clicked.connect(self._reset_timer)
+
+        reset_row = QHBoxLayout()
+        reset_row.setContentsMargins(30, 0, 30, 0)
+        reset_row.addWidget(self.reset_btn)
+        root_layout.addLayout(reset_row)
 
         shell_layout = QVBoxLayout(self.app_shell)
         shell_layout.setContentsMargins(0, 0, 0, 0)
@@ -1525,7 +1643,7 @@ class TicklyPomodoroApp(QMainWindow):
         self.legend_row.addWidget(more_lbl)
         self.legend_row.addStretch()
 
-    # ===================== INTERAKSI & EVENT =====================
+    # User Event
     def _add_goal_checkbox(self):
         text = self.new_goal_input.text().strip()
         if not text:
@@ -1553,6 +1671,22 @@ class TicklyPomodoroApp(QMainWindow):
             self.card_header_title.setText("")
             self.stacked_views.setCurrentIndex(0)
 
+    def eventFilter(self, obj, event):
+        if (
+            obj is self.time_display_input
+            and event.type() == QEvent.FocusIn
+            and not self.is_running
+            and not self.is_paused
+            and self.phase == "BELAJAR"
+        ):
+            self.time_display_input.setText(str(self.study_minutes))
+            QTimer.singleShot(0, self.time_display_input.selectAll)
+        return super().eventFilter(obj, event)
+
+    def _on_time_edit_finished(self):
+        if not self.is_running and not self.is_paused and self.phase == "BELAJAR":
+            self._show_idle_time()
+
     def _on_time_text_edited(self, text: str):
         if self.is_running:
             return
@@ -1568,8 +1702,8 @@ class TicklyPomodoroApp(QMainWindow):
     def _toggle_play_pause(self):
         if not self.is_running:
             if not self.is_paused and self.phase == "BELAJAR":
-                raw = self.time_display_input.text().strip()
-                self.study_minutes = int(raw) if raw.isdigit() and int(raw) > 0 else 20
+                digits = "".join(ch for ch in self.time_display_input.text().split(":")[0] if ch.isdigit())
+                self.study_minutes = int(digits) if digits and int(digits) > 0 else 20
                 self.study_total_seconds = self.study_minutes * 60
                 self.break_total_seconds = self._calc_break_seconds(self.study_minutes)
                 self.remaining_seconds = self.study_total_seconds
@@ -1586,6 +1720,21 @@ class TicklyPomodoroApp(QMainWindow):
             self.is_paused = True
             self.play_pause_btn.set_playing(False)
 
+        self._sync_mini_timer()
+    
+    def _reset_timer(self):
+        self.timer.stop()
+        self.is_running = False
+        self.is_paused = False
+        self.phase = "BELAJAR"
+
+        self.study_total_seconds = self.study_minutes * 60
+        self.break_total_seconds = self._calc_break_seconds(self.study_minutes)
+        self.remaining_seconds = self.study_total_seconds
+
+        self.time_display_input.setReadOnly(False)
+        self._show_idle_time()
+        self.play_pause_btn.set_playing(False)
         self._sync_mini_timer()
 
     def _on_tick(self):
@@ -1623,12 +1772,12 @@ class TicklyPomodoroApp(QMainWindow):
             self.phase = "BELAJAR"
             self.remaining_seconds = self.study_total_seconds
             self.time_display_input.setReadOnly(False)
-            self.time_display_input.setText(str(self.study_minutes))
+            self._show_idle_time()
             self.play_pause_btn.set_playing(False)
 
         self._sync_mini_timer()
 
-    # ===================== HEATMAP, STREAK & POP-UP =====================
+    # Report Page
     def _grade_color(self, total_minutes: int) -> str:
         levels = self.current_theme["heatmap_levels"]
         if total_minutes <= 0:

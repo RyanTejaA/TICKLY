@@ -4,7 +4,7 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 
 ## UI Application Themes & Views
 
-| Dark Navy & Olive | Navy & Warm Cream | Mint & Yellow | Lavender & Purple | Monochrome Tribal |
+| Midnight Dream | Twilight | Lemon | Candy | Mono |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="assets/Screenshot%202026-12-15%20182602.png" alt="Dark Navy & Olive Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182612.png" alt="Navy & Warm Cream Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181925.png" alt="Mint & Yellow Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182619.png" alt="Lavender & Purple Task" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182552.png" alt="Monochrome Tribal Task" width="160" /> |
 | <img src="assets/Screenshot%202026-12-15%20181720.png" alt="Dark Navy & Olive Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20181908.png" alt="Navy & Warm Cream Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182638.png" alt="Mint & Yellow Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182646.png" alt="Lavender & Purple Progress" width="160" /> | <img src="assets/Screenshot%202026-12-15%20182703.png" alt="Monochrome Tribal Progress" width="160" /> |

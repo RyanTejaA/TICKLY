@@ -4,11 +4,11 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 
 ## UI Apps
 
-| Col 1 | Col 2 | Col 3 | Col 4 | Col 5 |
+| 1 | 2 | 3 | 4 | 5 |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="./screenshots/Screenshot 2026-12-15 181720.png" width="150" alt="Theme 1" /> | <img src="./screenshots/Screenshot 2026-12-15 181908.png" width="150" alt="Theme 2" /> | <img src="./screenshots/Screenshot 2026-12-15 181925.png" width="150" alt="Theme 3" /> | <img src="./screenshots/Screenshot 2026-12-15 181950.png" width="150" alt="Widget 1" /> | <img src="./screenshots/Screenshot 2026-12-15 181959.png" width="150" alt="Widget 2" /> |
-| <img src="./screenshots/Screenshot 2026-12-15 182008.png" width="150" alt="Widget 3" /> | <img src="./screenshots/Screenshot 2026-12-15 182015.png" width="150" alt="Widget 4" /> | <img src="./screenshots/Screenshot 2026-12-15 182023.png" width="150" alt="Widget 5" /> | <img src="./screenshots/Screenshot 2026-12-15 182552.png" width="150" alt="Theme 4" /> | <img src="./screenshots/Screenshot 2026-12-15 182602.png" width="150" alt="Theme 5" /> |
-| <img src="./screenshots/Screenshot 2026-12-15 182612.png" width="150" alt="Theme 6" /> | <img src="./screenshots/Screenshot 2026-12-15 182619.png" width="150" alt="Theme 7" /> | <img src="./screenshots/Screenshot 2026-12-15 182638.png" width="150" alt="Theme 8" /> | <img src="./screenshots/Screenshot 2026-12-15 182646.png" width="150" alt="Theme 9" /> | <img src="./screenshots/Screenshot 2026-12-15 182703.png" width="150" alt="Theme 10" /> |
+| <img src="assets/01.png" width="150" /> | <img src="assets/02.png" width="150" /> | <img src="assets/03.png" width="150" /> | <img src="assets/04.png" width="150" /> | <img src="assets/05.png" width="150" /> |
+| <img src="assets/06.png" width="150" /> | <img src="assets/07.png" width="150" /> | <img src="assets/08.png" width="150" /> | <img src="assets/09.png" width="150" /> | <img src="assets/10.png" width="150" /> |
+| <img src="assets/11.png" width="150" /> | <img src="assets/12.png" width="150" /> | <img src="assets/13.png" width="150" /> | <img src="assets/14.png" width="150" /> | <img src="assets/15.png" width="150" /> |
 
 ## Features
 

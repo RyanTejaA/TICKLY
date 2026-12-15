@@ -127,6 +127,6 @@ Delete this file if you want to start your progress over from scratch.
 ## Author
 
 Made by:
-- Ryan Teja Abhimata (145)
+- Rakryan Teja Abhimata (145)
 - Prayoga Aliffiant Farista Ananto (120)
 - Lidenia A. N. Paulina Filipe Da Silva (187)

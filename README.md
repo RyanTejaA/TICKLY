@@ -2,7 +2,21 @@
 
 A tiny desktop app for studying with the Pomodoro technique while tracking your progress through a **daily heatmap** and a **streak**. Built with Python and PySide6 (Qt).
 
-Screenshot the apps
+<img width="270" height="110" alt="Screenshot 2026-12-15 182023" src="https://github.com/user-attachments/assets/056711a8-0619-4ff8-b89e-d2f43d541925" />
+<img width="270" height="110" alt="Screenshot 2026-12-15 182015" src="https://github.com/user-attachments/assets/4a1bd32c-c4c8-4694-b606-675d1224bf6d" />
+<img width="270" height="110" alt="Screenshot 2026-12-15 182008" src="https://github.com/user-attachments/assets/8b197bc2-d286-42d8-8488-3e601d5e288d" />
+<img width="270" height="110" alt="Screenshot 2026-12-15 181959" src="https://github.com/user-attachments/assets/be053cd3-ed49-4030-91eb-16edaafe0439" />
+<img width="270" height="110" alt="Screenshot 2026-12-15 181950" src="https://github.com/user-attachments/assets/5fdabdb2-d483-4a37-b1a9-9a27cbdc1983" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181943" src="https://github.com/user-attachments/assets/94dcfd63-70dd-4214-a833-4f28378b5156" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181939" src="https://github.com/user-attachments/assets/85b8a19e-db85-45ea-a676-c6cd20c72b7c" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181935" src="https://github.com/user-attachments/assets/12b5d90c-b82d-413d-961e-32a031e17113" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181931" src="https://github.com/user-attachments/assets/7a140052-12a2-4922-9708-45f88b41459f" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181925" src="https://github.com/user-attachments/assets/f1c5efac-c273-4592-9dbd-af1b6b2a8b7c" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181917" src="https://github.com/user-attachments/assets/aa0780c6-f162-4258-8120-1d8b46e70567" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181913" src="https://github.com/user-attachments/assets/4fb0c2e3-af56-4da3-af91-937fb66bfa75" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181908" src="https://github.com/user-attachments/assets/ad9233bc-07d8-481b-a1dd-20c69a089e49" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181851" src="https://github.com/user-attachments/assets/30830c9c-c959-42db-a435-d813c4f9a654" />
+<img width="287" height="539" alt="Screenshot 2026-12-15 181720" src="https://github.com/user-attachments/assets/6fee6861-8305-4705-a8fc-6f839c231c6f" />
 ---
 
 ## Features

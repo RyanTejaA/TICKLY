@@ -87,11 +87,11 @@ The streak counts backwards from today for as long as each day has at least 1 mi
 TICKLY/
 ├── main.py              # the entire application code
 ├── backgrounds/         # background image for each theme (PNG)
-│   ├── 1_navy.png
-│   ├── 2_Navy.png
-│   ├── 3_Pink.png
-│   ├── 4_Green.png
-│   └── 5_white.png
+│   ├── 1_Midnight_dream.png
+│   ├── 2_Twilight.png
+│   ├── 3_Candy.png
+│   ├── 4_Lemon.png
+│   └── 5_Mono.png
 ├── assets/              # README screenshots (and optional popup icons)
 ├── study_logs.json      # created automatically, stores study history (ignored by git)
 └── .gitignore

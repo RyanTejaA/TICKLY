@@ -4,11 +4,11 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 
 ## UI Application Themes & Views
 
-| Midnight Dream | Twilight | Lemon | Candy | Mono |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="assets/theme1-task.png" alt="Dark Navy & Olive Task" width="160" /> | <img src="assets/theme2-task.png" alt="Navy & Warm Cream Task" width="160" /> | <img src="assets/theme3-task.png" alt="Mint & Yellow Task" width="160" /> | <img src="assets/theme4-task.png" alt="Lavender & Purple Task" width="160" /> | <img src="assets/theme5-task.png" alt="Monochrome Tribal Task" width="160" /> |
-| <img src="assets/theme1-progress.png" alt="Dark Navy & Olive Progress" width="160" /> | <img src="assets/theme2-progress.png" alt="Navy & Warm Cream Progress" width="160" /> | <img src="assets/theme3-progress.png" alt="Mint & Yellow Progress" width="160" /> | <img src="assets/theme4-progress.png" alt="Lavender & Purple Progress" width="160" /> | <img src="assets/theme5-progress.png" alt="Monochrome Tribal Progress" width="160" /> |
-| <img src="assets/theme1-mini.png" alt="Dark Navy & Olive Mini Timer" width="160" /> | <img src="assets/theme2-mini.png" alt="Navy & Warm Cream Mini Timer" width="160" /> | <img src="assets/theme3-mini.png" alt="Mint & Yellow Mini Timer" width="160" /> | <img src="assets/theme4-mini.png" alt="Lavender & Purple Mini Timer" width="160" /> | <img src="assets/theme5-mini.png" alt="Monochrome Tribal Mini Timer" width="160" /> |
+|  | Midnight Dream | Twilight | Lemon | Candy | Mono |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Task** | <img src="assets/theme1-task.png" alt="Dark Navy & Olive Task" width="160" /> | <img src="assets/theme2-task.png" alt="Navy & Warm Cream Task" width="160" /> | <img src="assets/theme3-task.png" alt="Mint & Yellow Task" width="160" /> | <img src="assets/theme4-task.png" alt="Lavender & Purple Task" width="160" /> | <img src="assets/theme5-task.png" alt="Monochrome Tribal Task" width="160" /> |
+| **Progress** | <img src="assets/theme1-progress.png" alt="Dark Navy & Olive Progress" width="160" /> | <img src="assets/theme2-progress.png" alt="Navy & Warm Cream Progress" width="160" /> | <img src="assets/theme3-progress.png" alt="Mint & Yellow Progress" width="160" /> | <img src="assets/theme4-progress.png" alt="Lavender & Purple Progress" width="160" /> | <img src="assets/theme5-progress.png" alt="Monochrome Tribal Progress" width="160" /> |
+| **Mini Timer** | <img src="assets/theme1-mini.png" alt="Dark Navy & Olive Mini Timer" width="160" /> | <img src="assets/theme2-mini.png" alt="Navy & Warm Cream Mini Timer" width="160" /> | <img src="assets/theme3-mini.png" alt="Mint & Yellow Mini Timer" width="160" /> | <img src="assets/theme4-mini.png" alt="Lavender & Purple Mini Timer" width="160" /> | <img src="assets/theme5-mini.png" alt="Monochrome Tribal Mini Timer" width="160" /> |
 
 ## Features
 
@@ -17,7 +17,7 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 - **Monthly progress heatmap**: each day is colored by your total study minutes, with month-to-month navigation.
 - **Daily details**: click a date on the heatmap to open a popup showing the topics, duration, and goals you completed.
 - **Study streak**: counts how many days in a row you have studied.
-- **5 color themes** that change together with the background: Midnight Dream, Twilight, Candy, Lemon, and Mono.
+- **5 color themes** that change together with the background: Midnight Dream, Twilight, Lemon, Candy, and Mono.
 - **Mini timer**: shrink the app into a small timer widget so it doesn't get in your way while studying.
 - **Local data storage** in a JSON file, with no account and no internet required.
 
@@ -31,7 +31,7 @@ A tiny desktop app for studying with the Pomodoro technique while tracking your 
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/<username>/TICKLY.git
+   git clone https://github.com/RyanTejaA/TICKLY.git
    cd TICKLY
    ```
 
@@ -84,15 +84,16 @@ The streak counts backwards from today for as long as each day has at least 1 mi
 ## Project Structure
 
 ```
-TOMODORO/
-├── main.py            # the entire application code
-├── backgrounds/       # background image for each theme (PNG)
+TICKLY/
+├── main.py              # the entire application code
+├── backgrounds/         # background image for each theme (PNG)
 │   ├── 1_navy.png
 │   ├── 2_Navy.png
 │   ├── 3_Pink.png
 │   ├── 4_Green.png
 │   └── 5_white.png
-├── study_logs.json    # created automatically, stores study history (ignored by git)
+├── assets/              # README screenshots (and optional popup icons)
+├── study_logs.json      # created automatically, stores study history (ignored by git)
 └── .gitignore
 ```
 
@@ -125,4 +126,7 @@ Delete this file if you want to start your progress over from scratch.
 
 ## Author
 
-Made by **<Ryan Teja A.(145), Prayoga Aliffiant F. A.(120), Lidenia A. N. Paulina F. D. S.(187)>**.
+Made by:
+- Ryan Teja Abhimata (145)
+- Prayoga Aliffiant Farista Ananto (120)
+- Lidenia A. N. Paulina Filipe Da Silva (187)
